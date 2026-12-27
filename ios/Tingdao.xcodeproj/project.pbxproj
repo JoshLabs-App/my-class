@@ -1,0 +1,703 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		08A34017F94C6B5A957678E6 /* TingdaoSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44A14A27C9041400490495C1 /* TingdaoSchemeHandler.swift */; };
+		17ECF4728A1DE778D201FF7F /* TingdaoCover-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1DE5D1D5EA6C57FBA6F99452 /* TingdaoCover-Bold.ttf */; };
+		36FB9E9B0F65D8BC20097BDA /* albums.json in Resources */ = {isa = PBXBuildFile; fileRef = A5EEBC8C0B9400ECCB092DF8 /* albums.json */; };
+		3F3D1F2ED65F0794F25885F0 /* web in Resources */ = {isa = PBXBuildFile; fileRef = 2C56B684AE620B873F2385ED /* web */; };
+		3FD387282A35E170932A40A9 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 243114B3317FC02C62CCFC52 /* AppIcon.icon */; };
+		47F48A3BE2794BBFDBA91CEA /* TingdaoPackStore in Frameworks */ = {isa = PBXBuildFile; productRef = A5C24A5278785E098A214481 /* TingdaoPackStore */; };
+		4B7DE02E9ABF93D0CE22D510 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A92E07D47D895B58708055DF /* Assets.xcassets */; };
+		5013C757BCD23465ABCD7636 /* sibling-askbible.png in Resources */ = {isa = PBXBuildFile; fileRef = 078058F5A610F723B126440E /* sibling-askbible.png */; };
+		58029F7A0CDF252666407050 /* intro-gty.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 42C91A90C1DE9AAC632BFCB8 /* intro-gty.m4a */; };
+		611EF8457595E74A8D06C6F7 /* AppPackWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21C8D1CAC10637BCA18A6E38 /* AppPackWebView.swift */; };
+		6D9536B2A7A3DBE0B7467DC5 /* BackgroundPlaybackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4304F68F3813D8D4C444A1 /* BackgroundPlaybackTests.swift */; };
+		80B5C13374AEAD8160500A23 /* sources.json in Resources */ = {isa = PBXBuildFile; fileRef = 7B46A9B8A5FE4C2534DD29A6 /* sources.json */; };
+		89F05680DCBF90D6DEE7550C /* TingdaoPackStore in Frameworks */ = {isa = PBXBuildFile; productRef = 4EEDA118DBD2E0E80E4D9317 /* TingdaoPackStore */; };
+		91802ADED19590FADEE20DD9 /* intro-hope.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6A06CE16564F17FE39ED303A /* intro-hope.m4a */; };
+		91AC7DFF0F6478A2A9D96DFD /* nickname-words.json in Resources */ = {isa = PBXBuildFile; fileRef = 03AF466E45C53AD916523FC7 /* nickname-words.json */; };
+		9257A65027687ED440F274D6 /* sibling-tovcore.png in Resources */ = {isa = PBXBuildFile; fileRef = D5672EF11D66B89B14993173 /* sibling-tovcore.png */; };
+		95D0C4B7DE46C6F172B235A6 /* SharedSessionBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3AB889EA47D0752E569623A /* SharedSessionBridge.swift */; };
+		98F575C7A42AB0E2AA0D913B /* sibling-chadao.png in Resources */ = {isa = PBXBuildFile; fileRef = 4A179C634A5F320EFB49F286 /* sibling-chadao.png */; };
+		A0EC679511CA5E65A041B4AC /* TingdaoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE8CC84881D92B775EFABB6 /* TingdaoApp.swift */; };
+		A44E1EFC8989EDE0FB32EC6F /* books-final.json in Resources */ = {isa = PBXBuildFile; fileRef = 779BBA490EFB02A3C20F718E /* books-final.json */; };
+		A80260A826DEEE6A016E2959 /* ShellSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9EEC7AC07E9D0CCC8C3A140 /* ShellSmokeTests.swift */; };
+		AFBACB73DC366527DC9A9964 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45BDB26CED38CA40B0F2A82F /* Theme.swift */; };
+		B20D26D647B661C911C861D5 /* daily-verses.json in Resources */ = {isa = PBXBuildFile; fileRef = 0207E89D85389E7A21986C68 /* daily-verses.json */; };
+		BB494F6FCA800A358D19935D /* sibling-apps.json in Resources */ = {isa = PBXBuildFile; fileRef = 1437300453E85B4A0C252895 /* sibling-apps.json */; };
+		C265F49C19F19AA977C73F37 /* TingdaoCover-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 98427B19EC5DFD345020D749 /* TingdaoCover-Regular.ttf */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5A42CED6C0026402190351BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2080DF646FD68239BCFD8657 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 334ED59F4B82888828591128;
+			remoteInfo = Tingdao;
+		};
+		D254D1C7B1C2764AC46865BF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2080DF646FD68239BCFD8657 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 334ED59F4B82888828591128;
+			remoteInfo = Tingdao;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0207E89D85389E7A21986C68 /* daily-verses.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "daily-verses.json"; sourceTree = "<group>"; };
+		02E95F62A095741B11E8B078 /* Tingdao.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Tingdao.entitlements; sourceTree = "<group>"; };
+		03AF466E45C53AD916523FC7 /* nickname-words.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "nickname-words.json"; sourceTree = "<group>"; };
+		078058F5A610F723B126440E /* sibling-askbible.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sibling-askbible.png"; sourceTree = "<group>"; };
+		1437300453E85B4A0C252895 /* sibling-apps.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "sibling-apps.json"; sourceTree = "<group>"; };
+		1DE5D1D5EA6C57FBA6F99452 /* TingdaoCover-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TingdaoCover-Bold.ttf"; sourceTree = "<group>"; };
+		21C8D1CAC10637BCA18A6E38 /* AppPackWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPackWebView.swift; sourceTree = "<group>"; };
+		243114B3317FC02C62CCFC52 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		2C56B684AE620B873F2385ED /* web */ = {isa = PBXFileReference; lastKnownFileType = folder; name = web; path = Tingdao/Resources/web; sourceTree = SOURCE_ROOT; };
+		42C91A90C1DE9AAC632BFCB8 /* intro-gty.m4a */ = {isa = PBXFileReference; path = "intro-gty.m4a"; sourceTree = "<group>"; };
+		44A14A27C9041400490495C1 /* TingdaoSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TingdaoSchemeHandler.swift; sourceTree = "<group>"; };
+		45BDB26CED38CA40B0F2A82F /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		4A179C634A5F320EFB49F286 /* sibling-chadao.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sibling-chadao.png"; sourceTree = "<group>"; };
+		5CE8CC84881D92B775EFABB6 /* TingdaoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TingdaoApp.swift; sourceTree = "<group>"; };
+		6A06CE16564F17FE39ED303A /* intro-hope.m4a */ = {isa = PBXFileReference; path = "intro-hope.m4a"; sourceTree = "<group>"; };
+		779BBA490EFB02A3C20F718E /* books-final.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "books-final.json"; sourceTree = "<group>"; };
+		7B46A9B8A5FE4C2534DD29A6 /* sources.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sources.json; sourceTree = "<group>"; };
+		93F32AFEB6E915998C739AD4 /* TingdaoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TingdaoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		943E1CAA581D84D7A7CFCD1F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		98427B19EC5DFD345020D749 /* TingdaoCover-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TingdaoCover-Regular.ttf"; sourceTree = "<group>"; };
+		9F7909960093EF4901B1339F /* TingdaoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TingdaoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3AB889EA47D0752E569623A /* SharedSessionBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedSessionBridge.swift; sourceTree = "<group>"; };
+		A5EEBC8C0B9400ECCB092DF8 /* albums.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = albums.json; sourceTree = "<group>"; };
+		A840310932CFCC36618A0265 /* Tingdao.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Tingdao.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A92E07D47D895B58708055DF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A9EEC7AC07E9D0CCC8C3A140 /* ShellSmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellSmokeTests.swift; sourceTree = "<group>"; };
+		CC6CC62E0F8FAA873E045910 /* TingdaoPackStore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TingdaoPackStore; path = TingdaoPackStore; sourceTree = SOURCE_ROOT; };
+		D5672EF11D66B89B14993173 /* sibling-tovcore.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sibling-tovcore.png"; sourceTree = "<group>"; };
+		EB4304F68F3813D8D4C444A1 /* BackgroundPlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundPlaybackTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		149A25433F3FDF2B378A6A14 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				47F48A3BE2794BBFDBA91CEA /* TingdaoPackStore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2EA2779F9ECF533BD325884E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				89F05680DCBF90D6DEE7550C /* TingdaoPackStore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		134E1ED585A763FEF1C4E4C9 /* Shell */ = {
+			isa = PBXGroup;
+			children = (
+				21C8D1CAC10637BCA18A6E38 /* AppPackWebView.swift */,
+				A3AB889EA47D0752E569623A /* SharedSessionBridge.swift */,
+				44A14A27C9041400490495C1 /* TingdaoSchemeHandler.swift */,
+			);
+			path = Shell;
+			sourceTree = "<group>";
+		};
+		5196D9223AF6BF61FFF216F9 /* TingdaoUITests */ = {
+			isa = PBXGroup;
+			children = (
+				EB4304F68F3813D8D4C444A1 /* BackgroundPlaybackTests.swift */,
+			);
+			path = TingdaoUITests;
+			sourceTree = "<group>";
+		};
+		5C55D28334A9E948FDEF20BC /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5CE8CC84881D92B775EFABB6 /* TingdaoApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		70F25E873675BB5321E50D3C /* Tingdao */ = {
+			isa = PBXGroup;
+			children = (
+				243114B3317FC02C62CCFC52 /* AppIcon.icon */,
+				A92E07D47D895B58708055DF /* Assets.xcassets */,
+				943E1CAA581D84D7A7CFCD1F /* Info.plist */,
+				02E95F62A095741B11E8B078 /* Tingdao.entitlements */,
+				5C55D28334A9E948FDEF20BC /* App */,
+				CD59C366AFD2E0FB265ADDBA /* Resources */,
+				134E1ED585A763FEF1C4E4C9 /* Shell */,
+				C41FE3E3B4FC77900F57D564 /* Theme */,
+			);
+			path = Tingdao;
+			sourceTree = "<group>";
+		};
+		9B9D35C0F46083CF9C24A413 /* TingdaoTests */ = {
+			isa = PBXGroup;
+			children = (
+				A9EEC7AC07E9D0CCC8C3A140 /* ShellSmokeTests.swift */,
+			);
+			path = TingdaoTests;
+			sourceTree = "<group>";
+		};
+		B0D5F99EBDAE9BE5AF9276E1 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				CC6CC62E0F8FAA873E045910 /* TingdaoPackStore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		C12790521AA0CFB4A6D26F52 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A840310932CFCC36618A0265 /* Tingdao.app */,
+				9F7909960093EF4901B1339F /* TingdaoTests.xctest */,
+				93F32AFEB6E915998C739AD4 /* TingdaoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C30D4D1C52B5A3CF770B996D = {
+			isa = PBXGroup;
+			children = (
+				2C56B684AE620B873F2385ED /* web */,
+				B0D5F99EBDAE9BE5AF9276E1 /* Packages */,
+				70F25E873675BB5321E50D3C /* Tingdao */,
+				9B9D35C0F46083CF9C24A413 /* TingdaoTests */,
+				5196D9223AF6BF61FFF216F9 /* TingdaoUITests */,
+				C12790521AA0CFB4A6D26F52 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C41FE3E3B4FC77900F57D564 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				45BDB26CED38CA40B0F2A82F /* Theme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		CD59C366AFD2E0FB265ADDBA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A5EEBC8C0B9400ECCB092DF8 /* albums.json */,
+				779BBA490EFB02A3C20F718E /* books-final.json */,
+				0207E89D85389E7A21986C68 /* daily-verses.json */,
+				42C91A90C1DE9AAC632BFCB8 /* intro-gty.m4a */,
+				6A06CE16564F17FE39ED303A /* intro-hope.m4a */,
+				03AF466E45C53AD916523FC7 /* nickname-words.json */,
+				1437300453E85B4A0C252895 /* sibling-apps.json */,
+				7B46A9B8A5FE4C2534DD29A6 /* sources.json */,
+				F80D0110474E28B7434F3233 /* Fonts */,
+				CE683D8380160DD3646DAB13 /* sibling-apps */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		CE683D8380160DD3646DAB13 /* sibling-apps */ = {
+			isa = PBXGroup;
+			children = (
+				078058F5A610F723B126440E /* sibling-askbible.png */,
+				4A179C634A5F320EFB49F286 /* sibling-chadao.png */,
+				D5672EF11D66B89B14993173 /* sibling-tovcore.png */,
+			);
+			path = "sibling-apps";
+			sourceTree = "<group>";
+		};
+		F80D0110474E28B7434F3233 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				1DE5D1D5EA6C57FBA6F99452 /* TingdaoCover-Bold.ttf */,
+				98427B19EC5DFD345020D749 /* TingdaoCover-Regular.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		03461FDB101EEC37F7F045C2 /* TingdaoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4900459A001D175418A6249B /* Build configuration list for PBXNativeTarget "TingdaoUITests" */;
+			buildPhases = (
+				36C4BD05AFDD8E5F56306B7A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				15C04DB5A269CA4DCBEB2168 /* PBXTargetDependency */,
+			);
+			name = TingdaoUITests;
+			packageProductDependencies = (
+			);
+			productName = TingdaoUITests;
+			productReference = 93F32AFEB6E915998C739AD4 /* TingdaoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		334ED59F4B82888828591128 /* Tingdao */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 06F53701D5351F5E956B2C5D /* Build configuration list for PBXNativeTarget "Tingdao" */;
+			buildPhases = (
+				2880933FE417BD546CBC5481 /* Sources */,
+				A5AB03986AACBDE054DBD1AD /* Resources */,
+				149A25433F3FDF2B378A6A14 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Tingdao;
+			packageProductDependencies = (
+				A5C24A5278785E098A214481 /* TingdaoPackStore */,
+			);
+			productName = Tingdao;
+			productReference = A840310932CFCC36618A0265 /* Tingdao.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F0920AC926EED0570DE5F4FF /* TingdaoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1DFE864EC2BD411C10AEDB86 /* Build configuration list for PBXNativeTarget "TingdaoTests" */;
+			buildPhases = (
+				A982BF53C734BE774E8C3CCF /* Sources */,
+				2EA2779F9ECF533BD325884E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BAEA79C0EC8748C5F13FBFF0 /* PBXTargetDependency */,
+			);
+			name = TingdaoTests;
+			packageProductDependencies = (
+				4EEDA118DBD2E0E80E4D9317 /* TingdaoPackStore */,
+			);
+			productName = TingdaoTests;
+			productReference = 9F7909960093EF4901B1339F /* TingdaoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2080DF646FD68239BCFD8657 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					03461FDB101EEC37F7F045C2 = {
+						DevelopmentTeam = AJ2998VZH6;
+						TestTargetID = 334ED59F4B82888828591128;
+					};
+					334ED59F4B82888828591128 = {
+						DevelopmentTeam = AJ2998VZH6;
+					};
+					F0920AC926EED0570DE5F4FF = {
+						DevelopmentTeam = AJ2998VZH6;
+					};
+				};
+			};
+			buildConfigurationList = 8CA65879FE3083CCB5D9A84E /* Build configuration list for PBXProject "Tingdao" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C30D4D1C52B5A3CF770B996D;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A67E9ED368DAB99B17FB2EBA /* XCLocalSwiftPackageReference "TingdaoPackStore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C12790521AA0CFB4A6D26F52 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				334ED59F4B82888828591128 /* Tingdao */,
+				F0920AC926EED0570DE5F4FF /* TingdaoTests */,
+				03461FDB101EEC37F7F045C2 /* TingdaoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A5AB03986AACBDE054DBD1AD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3FD387282A35E170932A40A9 /* AppIcon.icon in Resources */,
+				4B7DE02E9ABF93D0CE22D510 /* Assets.xcassets in Resources */,
+				17ECF4728A1DE778D201FF7F /* TingdaoCover-Bold.ttf in Resources */,
+				C265F49C19F19AA977C73F37 /* TingdaoCover-Regular.ttf in Resources */,
+				36FB9E9B0F65D8BC20097BDA /* albums.json in Resources */,
+				A44E1EFC8989EDE0FB32EC6F /* books-final.json in Resources */,
+				B20D26D647B661C911C861D5 /* daily-verses.json in Resources */,
+				58029F7A0CDF252666407050 /* intro-gty.m4a in Resources */,
+				91802ADED19590FADEE20DD9 /* intro-hope.m4a in Resources */,
+				91AC7DFF0F6478A2A9D96DFD /* nickname-words.json in Resources */,
+				BB494F6FCA800A358D19935D /* sibling-apps.json in Resources */,
+				5013C757BCD23465ABCD7636 /* sibling-askbible.png in Resources */,
+				98F575C7A42AB0E2AA0D913B /* sibling-chadao.png in Resources */,
+				9257A65027687ED440F274D6 /* sibling-tovcore.png in Resources */,
+				80B5C13374AEAD8160500A23 /* sources.json in Resources */,
+				3F3D1F2ED65F0794F25885F0 /* web in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2880933FE417BD546CBC5481 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				611EF8457595E74A8D06C6F7 /* AppPackWebView.swift in Sources */,
+				95D0C4B7DE46C6F172B235A6 /* SharedSessionBridge.swift in Sources */,
+				AFBACB73DC366527DC9A9964 /* Theme.swift in Sources */,
+				A0EC679511CA5E65A041B4AC /* TingdaoApp.swift in Sources */,
+				08A34017F94C6B5A957678E6 /* TingdaoSchemeHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		36C4BD05AFDD8E5F56306B7A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D9536B2A7A3DBE0B7467DC5 /* BackgroundPlaybackTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A982BF53C734BE774E8C3CCF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A80260A826DEEE6A016E2959 /* ShellSmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		15C04DB5A269CA4DCBEB2168 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 334ED59F4B82888828591128 /* Tingdao */;
+			targetProxy = 5A42CED6C0026402190351BC /* PBXContainerItemProxy */;
+		};
+		BAEA79C0EC8748C5F13FBFF0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 334ED59F4B82888828591128 /* Tingdao */;
+			targetProxy = D254D1C7B1C2764AC46865BF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		24F6ABC6C2D07B4479EC7550 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.joshlabs.TingdaoTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tingdao.app/Tingdao";
+			};
+			name = Release;
+		};
+		2C81133AC67E8A46800523AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 27;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = AJ2998VZH6;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 2.1.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		4465698F4F47810C249A29A6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.joshlabs.TingdaoUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tingdao;
+			};
+			name = Release;
+		};
+		46DB327A8A340C100DDCFAA7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.joshlabs.TingdaoUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tingdao;
+			};
+			name = Debug;
+		};
+		5B1B52E3B2C3A1ADE1E64E8A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Tingdao/Tingdao.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Tingdao/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "听到";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.joshlabs.tingdao;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		74F5FA5AEF8E02D74385F511 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 27;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = AJ2998VZH6;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 2.1.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+		C8D047FB859629FE407F102E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.joshlabs.TingdaoTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tingdao.app/Tingdao";
+			};
+			name = Debug;
+		};
+		CC203C0E6E993E4043BF00DE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Tingdao/Tingdao.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Tingdao/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "听到";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.joshlabs.tingdao;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		06F53701D5351F5E956B2C5D /* Build configuration list for PBXNativeTarget "Tingdao" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CC203C0E6E993E4043BF00DE /* Debug */,
+				5B1B52E3B2C3A1ADE1E64E8A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1DFE864EC2BD411C10AEDB86 /* Build configuration list for PBXNativeTarget "TingdaoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C8D047FB859629FE407F102E /* Debug */,
+				24F6ABC6C2D07B4479EC7550 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4900459A001D175418A6249B /* Build configuration list for PBXNativeTarget "TingdaoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				46DB327A8A340C100DDCFAA7 /* Debug */,
+				4465698F4F47810C249A29A6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8CA65879FE3083CCB5D9A84E /* Build configuration list for PBXProject "Tingdao" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C81133AC67E8A46800523AE /* Debug */,
+				74F5FA5AEF8E02D74385F511 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A67E9ED368DAB99B17FB2EBA /* XCLocalSwiftPackageReference "TingdaoPackStore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = TingdaoPackStore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4EEDA118DBD2E0E80E4D9317 /* TingdaoPackStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TingdaoPackStore;
+		};
+		A5C24A5278785E098A214481 /* TingdaoPackStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TingdaoPackStore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 2080DF646FD68239BCFD8657 /* Project object */;
+}

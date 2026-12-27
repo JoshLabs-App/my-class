@@ -1,0 +1,54 @@
+logs
+tmp
+dist
+.DS_Store
+node_modules
+.worktrees
+coverage
+test-results
+*.log
+*.tmp
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+
+# 原生 App 的构建产物（纯本地输出，已外置至 Tingdao-TEMP，不进仓库）
+ios/build
+ios/DerivedData
+ios/Tingdao/Resources/web
+ios/TingdaoPackStore/.build
+*.xcuserdatad
+xcuserdata
+android/build
+android/app/build
+android/.gradle
+android/local.properties
+android/.cxx
+
+# 设计稿原图不入库（已归档至 ../03听到-studio/design）
+design
+
+# Python 字节码（纯本地产物）
+__pycache__
+
+# 本地 Piper 抓取/翻译语料工作区（由后台守护进程读写，走 R2/Studio，不进应用仓）
+content/
+
+# 桌面端本地构建产物与缓存（DMG/EXE 已发布至 R2，源码保留可随时秒编）
+desktop/build
+desktop/macos/.build
+desktop/windows/target
+
+# 子包依赖与本地工作树缓存
+**/node_modules
+**/.wrangler
+.claude/worktrees
+
+# 定时任务产物（每晚速度体检 / 外链巡检），只留本机，不进库（D-AI友好治理）
+docs/perf/nightly/
+docs/perf/runs/
+docs/links/

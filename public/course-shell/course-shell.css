@@ -1,0 +1,501 @@
+@import url("./course-shell-lesson.css");
+@import url("./course-shell-study.css");
+
+/* 底部悬浮迷你音频播放条（fixed chrome 保持 px 防特大字号撑破） */
+html body.has-player {
+  padding-bottom: calc(188px + env(safe-area-inset-bottom)) !important;
+}
+
+body.has-player .td-app-bar {
+  display: none !important;
+}
+
+.course-player-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(74px + env(safe-area-inset-bottom));
+  width: min(560px, calc(100% - 24px));
+  z-index: 75;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--hl-bar) 40%, var(--line));
+  box-shadow: 0 12px 30px var(--shadow-elev);
+}
+
+.cp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cp-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cp-speaker {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--hl-bar);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cp-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--brown);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cp-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cp-time {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-ext-link {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.cp-close-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cp-close-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.cp-bottom {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cp-play-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cp-play-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cp-step-btn,
+.cp-rate-btn {
+  padding: 4px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cp-range {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--hl-bar);
+  cursor: pointer;
+}
+
+/* 组长带组与护栏抽屉 */
+.c-drawer {
+  margin-top: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--shadow-soft);
+}
+
+.c-drawer summary {
+  list-style: none;
+  padding: 0.82rem 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--brown);
+  background: var(--soft);
+}
+
+.c-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.c-drawer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.c-drawer-title svg {
+  width: 17px;
+  height: 17px;
+  color: var(--hl-bar);
+  flex-shrink: 0;
+}
+
+.fold-chev {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.c-drawer[open] .fold-chev {
+  transform: rotate(180deg);
+}
+
+.c-drawer-body {
+  padding: 0.9rem 0.95rem;
+  border-top: 1px solid var(--line);
+}
+
+.c-drawer-body p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.76;
+}
+
+.safety-box {
+  margin-top: 10px;
+  padding: 0.72rem 0.85rem;
+  border-radius: 12px;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+}
+
+.safety-box strong {
+  color: var(--danger);
+}
+
+/* 总览卡片：人物志卷别 + 生活小组模块 */
+.overview-grid {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.overview-grid:last-child {
+  margin-bottom: 0;
+}
+
+.volume-card,
+.camp-card {
+  padding: 0.95rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.volume-head,
+.camp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.volume-badge,
+.camp-badge {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--hl-bar);
+}
+
+.volume-title,
+.camp-title {
+  margin: 0 0 6px;
+  font-family: var(--course-serif);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--brown);
+}
+
+.volume-anchor,
+.camp-anchor {
+  margin: 8px 0 10px;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border-left: 3px solid var(--hl-bar);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.volume-person-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.person-pill-btn {
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  padding: 0.85rem 0.9rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, var(--surface) 58%, var(--soft) 100%);
+  cursor: pointer;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.person-pill-btn:hover {
+  border-color: var(--hl-bar);
+  box-shadow: 0 4px 14px var(--shadow-soft);
+}
+
+.person-pill-btn:hover .portrait-bust-img {
+  transform: translate(-50%, -1%) scale(1.04);
+}
+
+.person-pill-stage {
+  display: inline-flex;
+  align-items: flex-end;
+  flex: none;
+  align-self: flex-end;
+  margin: -6px -0.55rem -0.85rem 0;
+}
+
+.person-pill-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.person-pill-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--brown);
+}
+
+.person-pill-name {
+  min-width: 0;
+}
+
+.person-done-pill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--done);
+  color: var(--on-done);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.person-pill-ref {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--hl-bar);
+  line-height: 1.3;
+}
+
+.person-pill-tag {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.person-pill-btn.is-done {
+  border-color: var(--done);
+  background: linear-gradient(135deg, var(--surface) 58%, color-mix(in srgb, var(--done) 12%, var(--surface)) 100%);
+}
+
+.camp-lesson-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.camp-lesson-btn {
+  text-align: left;
+  padding: 0.65rem 0.78rem;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.48;
+}
+
+.camp-lesson-btn:hover {
+  border-color: var(--hl-bar);
+  background: var(--hl-bg);
+}
+
+.camp-lesson-btn.is-done {
+  background: var(--done);
+  color: var(--on-done);
+  border-color: var(--done);
+}
+
+.flow-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.flow-list li {
+  margin-bottom: 6px;
+  font-size: 0.98rem;
+  line-height: 1.76;
+}
+
+.overview-meth-row {
+  margin-top: 12px;
+}
+
+.overview-meth-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--brown);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.45;
+  max-width: 100%;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.overview-meth-link:hover,
+.overview-meth-link:focus-visible {
+  border-color: var(--hl-bar);
+  background: var(--hl-bg);
+}
+
+.meth-chev {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* 目录列表项与经文弹窗正文 */
+.catalog-unit-box {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.catalog-unit-head {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--brown);
+  margin-bottom: 6px;
+}
+
+.catalog-item-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.58rem 0.72rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--surface);
+  margin-bottom: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+
+.catalog-item-btn.is-current {
+  border-color: var(--hl-bar);
+  background: var(--hl-bg);
+  font-weight: 700;
+}
+
+.catalog-overview-btn {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 11px;
+  border: 1px solid var(--hl-bar);
+  background: var(--hl-bg);
+  color: var(--brown);
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 680px) {
+  .trait-grid,
+  .volume-person-grid,
+  .myth-grid,
+  .camp-lesson-pills {
+    grid-template-columns: 1fr;
+  }
+}

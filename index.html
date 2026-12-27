@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="" />
+    <script>
+      (function () {
+        var mode = null, pal = null;
+        try { mode = JSON.parse(localStorage.getItem('tingdao-theme-v1') || 'null') || localStorage.getItem('tingdao-theme-v1'); } catch (e) {}
+        try { pal = JSON.parse(localStorage.getItem('tingdao-palette-v1') || 'null') || localStorage.getItem('tingdao-palette-v1'); } catch (e) {}
+        if (pal !== 'rose') pal = 'parchment';
+        var nativeDark = null;
+        try { nativeDark = window.__TINGDAO_NATIVE__ && typeof window.__TINGDAO_NATIVE__.systemDark === 'boolean' ? window.__TINGDAO_NATIVE__.systemDark : null; } catch (e3) {}
+        var dark = mode === 'dark' || (mode !== 'light' && (nativeDark !== null ? nativeDark : window.matchMedia('(prefers-color-scheme: dark)').matches));
+        var root = document.documentElement;
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (pal === 'parchment') root.removeAttribute('data-palette');
+        else root.setAttribute('data-palette', pal);
+        try {
+          var s = JSON.parse(localStorage.getItem('tingdao-study-v1') || '{}');
+          var ft = null;
+          try { ft = JSON.parse(localStorage.getItem('tingdao-font-size-v1') || 'null') || localStorage.getItem('tingdao-font-size-v1'); } catch (e2) {}
+          if (ft !== 'sm' && ft !== 'md' && ft !== 'lg' && ft !== 'xl') ft = s.bigType ? 'lg' : 'md';
+          root.setAttribute('data-font', ft);
+          if (ft === 'lg' || ft === 'xl') root.classList.add('big');
+        } catch (e) {}
+        var syncMeta = function () {
+          var bg = getComputedStyle(root).getPropertyValue('--cream').trim();
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m && bg) m.content = bg;
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncMeta, { once: true });
+        else syncMeta();
+        if (location.hash && location.hash !== '#' && location.hash !== '#/') root.setAttribute('data-subroute', '1');
+        if (new URLSearchParams(location.search).get('embed') === '1') root.setAttribute('data-embed', '1');
+      })();
+    </script>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="听到" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="app-base" content="/" />
+    <meta name="description" content="世界各地的查经与主日讲道，用中文听；按圣经书卷编排，可边听边读。&#10;听到 · 信道是从听道而来，听道是从神的话语而来。罗10:17" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="听到" />
+    <meta property="og:title" content="听到" />
+    <meta property="og:description" content="世界各地的查经与主日讲道，用中文听；按圣经书卷编排，可边听边读。&#10;听到 · 信道是从听道而来，听道是从神的话语而来。罗10:17" />
+    <meta property="og:url" content="https://td.askbible.me/" />
+    <meta property="og:image" content="https://td.askbible.me/icons/icon-512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
+    <title>听到</title>
+    <link rel="manifest" href="/icons/manifest.webmanifest?v=v2" />
+    <link rel="icon" href="/icons/icon-192.png?v=v2" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=v2" />
+    <link rel="preconnect" href="https://td-audio.askbible.me" crossorigin />
+    <link rel="preconnect" href="https://td-media.askbible.me" crossorigin />
+    <link rel="preload" href="/data/v2/version.json" as="fetch" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.gty.org" />
+    <link rel="dns-prefetch" href="https://d1i5cbrp8b2krl.cloudfront.net" />
+    <link rel="stylesheet" href="/styles.css?v=v2" />
+    <link rel="stylesheet" href="/app/fonts-v2.css?v=v2" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/app/fonts-v2.css?v=v2" /></noscript>
+  </head>
+  <body>
+    <div id="install-guide" class="install-banner" hidden aria-hidden="true" role="region" aria-labelledby="install-guide-title">
+      <div class="install-banner-icon" aria-hidden="true">
+        <img src="/icons/icon-192.png?v=v2" width="40" height="40" alt="" />
+      </div>
+      <div class="install-banner-copy">
+        <strong id="install-guide-title" class="install-banner-title">添加到主屏幕</strong>
+        <p id="install-guide-lead" class="install-banner-lead"></p>
+        <ol id="install-guide-steps" class="install-banner-steps" hidden></ol>
+      </div>
+      <div class="install-banner-actions">
+        <a id="install-guide-return" class="install-banner-ghost" href="https://askbible.me/" hidden>返回经文</a>
+        <a id="install-guide-download" class="install-banner-button" href="/about.html" hidden>下载 App</a>
+        <button id="install-guide-primary" class="install-banner-button" type="button" hidden>添加</button>
+        <button id="install-guide-dismiss" class="install-banner-close" type="button" aria-label="关闭"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg></button>
+      </div>
+    </div>
+
+    <div class="shell">
+      <header id="navbar" class="navbar"></header>
+      <main id="view" class="view" tabindex="-1"><p class="empty">正在加载…</p></main>
+    </div>
+
+    <div id="dock" class="dock">
+      <div id="mini" class="mini" hidden></div>
+      <nav class="tabbar" aria-label="底部导航">
+        <a class="tab on" href="#/" data-tab="home" title="听道" aria-label="听道" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 10.6 11.3 3.8a1.1 1.1 0 0 1 1.4 0l8.1 6.8M5.5 9.2v9.8a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.2M9.6 20.5v-5.2a2.4 2.4 0 0 1 4.8 0v5.2" /></svg>
+          <span>听道</span>
+        </a>
+        <a class="tab" href="#/books" data-tab="books" title="书卷" aria-label="书卷">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5A2.5 2.5 0 0 1 7.5 17H19M7.5 3.5H19v17H7.5A2.5 2.5 0 0 1 5 18V6a2.5 2.5 0 0 1 2.5-2.5zM12 7.5v5.2M9.8 9.6h4.4" /></svg>
+          <span>书卷</span>
+        </a>
+        <a class="tab" href="#/extra" data-tab="extra" title="课外" aria-label="课外">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5h6a3.5 3.5 0 0 1 3.5 3.5V20a2.8 2.8 0 0 0-2.8-2.5H2.5zM21.5 5h-6A3.5 3.5 0 0 0 12 8.5V20a2.8 2.8 0 0 1 2.8-2.5h6.7z" /></svg>
+          <span>课外</span>
+        </a>
+        <a class="tab" href="#/study" data-tab="study" title="我的" aria-label="我的">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6" /><path d="M5.4 19.8a6.8 6.8 0 0 1 13.2 0" /></svg>
+          <span>我的</span>
+        </a>
+      </nav>
+    </div>
+
+    <div id="player" class="player" hidden role="dialog" aria-modal="true" aria-label="播放页"></div>
+    <div id="transcript" class="tscript" hidden role="dialog" aria-modal="true" aria-label="文字版"></div>
+    <div id="sheet" class="sheet" hidden>
+      <button class="sheet-backdrop" type="button" data-action="close-sheet" aria-label="关闭"></button>
+      <section class="sheet-panel" role="dialog" aria-modal="true"></section>
+    </div>
+    <div id="toast" class="toast" hidden></div>
+
+    <audio id="audio" preload="metadata" playsinline></audio>
+    <script src="/app-bar.js?v=v2" data-bottom="var(--tabbar-h) + var(--dock-b) + 12px" defer></script>
+    <script type="module" src="/install.js?v=v2"></script>
+    <script type="module" src="/app.js?v=v2"></script>
+  </body>
+</html>

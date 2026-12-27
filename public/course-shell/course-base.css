@@ -1,0 +1,324 @@
+@import url("./course-base-layout.css");
+
+/* 5. 字号与外观上浮快捷气泡（固定 px 尺寸，避免被特大字号撑破） */
+.appearance-popover {
+  pointer-events: auto;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: max(12px, calc(50% - 350px));
+  width: min(calc(100vw - 24px), 296px);
+  padding: 10px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 50;
+  transform-origin: 72% 100%;
+  animation: popUpIn 0.15s cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+@keyframes popUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.appearance-pop-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 0 2px;
+}
+
+.appearance-pop-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.appearance-row-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.appearance-row-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.appearance-btn {
+  min-height: 40px;
+  padding: 0 6px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 13.5px !important;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.appearance-btn.font-tier-sm {
+  font-size: 12.5px !important;
+}
+
+.appearance-btn.font-tier-md {
+  font-size: 14.5px !important;
+}
+
+.appearance-btn.font-tier-lg {
+  font-size: 16.5px !important;
+}
+
+.appearance-btn.font-tier-xl {
+  font-size: 18.5px !important;
+}
+
+.appearance-btn.on,
+.appearance-btn.is-active {
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  color: var(--cta-fg);
+}
+
+.palette-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.palette-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--swatch-parchment);
+}
+
+[data-palette-choice="rose"] .palette-swatch {
+  background: var(--swatch-rose);
+}
+
+/* 6. 统一模态弹窗（目录 / 分享 / 经文） */
+.catalog-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+.catalog-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop) !important;
+  backdrop-filter: none;
+  z-index: 0;
+}
+
+.catalog-sheet {
+  position: relative;
+  z-index: 1;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 18px 44px var(--shadow-float) !important;
+  width: min(94vw, 480px) !important;
+  max-height: 84vh !important;
+  padding: 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px;
+  overflow: hidden !important;
+}
+
+.catalog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+  flex: none;
+}
+
+.catalog-head h3 {
+  margin: 0;
+  color: var(--brown) !important;
+  font-size: 18px !important;
+  font-weight: 800;
+}
+
+.catalog-head p {
+  margin: 3px 0 0;
+  color: var(--muted) !important;
+  font-size: 13px !important;
+}
+
+.close-btn {
+  background: var(--soft) !important;
+  color: var(--brown) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-size: 14px !important;
+  font-weight: 700;
+  padding: 7px 14px !important;
+  flex: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.catalog-num-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--catalog-cols, 6), minmax(0, 1fr));
+  gap: 6px;
+  padding: 2px 0 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+
+.catalog-num-cell,
+.num-btn {
+  position: relative;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 16px !important;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.catalog-num-cell.is-intro {
+  font-size: 13px !important;
+}
+
+.catalog-num-cell:active,
+.num-btn:active {
+  transform: scale(0.95);
+}
+
+.catalog-num-cell.is-done,
+.num-btn.is-done {
+  border-color: var(--done);
+  color: var(--done);
+}
+
+.catalog-num-cell.active,
+.num-btn.is-current {
+  background: var(--cta-bg) !important;
+  border-color: var(--cta-bg) !important;
+  color: var(--cta-fg) !important;
+}
+
+.catalog-list {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding-right: 2px;
+}
+
+/* 分享弹窗 */
+.share-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.share-url-row {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  word-break: break-all;
+}
+
+.share-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.share-act-btn {
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.share-act-btn.primary {
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  border-color: var(--cta-bg);
+}
+
+.share-status {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--done);
+  min-height: 18px;
+}
+
+@media (max-width: 480px) {
+  .share-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .men-topbar,
+  .course-topbar,
+  .bottom-dock,
+  .course-player-bar,
+  .leader-switch-bar,
+  .catalog-modal,
+  .lesson-finish-card,
+  .study-note-copy,
+  .back-to-resources {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: 0;
+    background: var(--surface) !important;
+  }
+
+  .study-note-card {
+    border: 1px solid var(--line) !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  .study-note-input {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+    resize: none !important;
+  }
+}

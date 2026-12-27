@@ -1,0 +1,550 @@
+/* 全站专题课共用基础样式（MEN / 圣经女性人物志 / 姊妹生活小组 / 圣经男性人物志 / 弟兄生活小组）
+ * 与主站 /tokens.css 100% 绑定，零硬编码色值；仅通过配色令牌区分，不各自另起排版与字号体系。 */
+
+:root {
+  --reader-scale: 1;
+  --course-font-scale: var(--reader-scale);
+  --course-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --course-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+:root[data-font='sm'],
+:root[data-font-tier='sm'] {
+  --reader-scale: 0.92;
+}
+
+:root[data-font='md'],
+:root[data-font-tier='md'] {
+  --reader-scale: 1;
+}
+
+:root.big,
+:root[data-font='lg'],
+:root[data-font-tier='lg'] {
+  --reader-scale: 1.15;
+}
+
+:root[data-font='xl'],
+:root[data-font-tier='xl'] {
+  --reader-scale: 1.28;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden],
+.hidden {
+  display: none !important;
+}
+
+html {
+  scroll-padding-top: calc(64px + var(--tingdao-safe-top, env(safe-area-inset-top, 0px)));
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-size: calc(16px * var(--reader-scale)) !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  height: auto !important;
+}
+
+body {
+  margin: 0;
+  background: var(--cream) !important;
+  color: var(--ink) !important;
+  font-size: 1rem !important;
+  font-family: var(--course-sans) !important;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  height: auto !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* 1. 48px 吸顶顶栏（固定 px 尺寸，绝不因特大字号撑破） */
+.men-topbar,
+.course-topbar {
+  position: sticky;
+  top: 0;
+  /* 刘海/灵动岛安全区：壳全屏 ignoresSafeArea + viewport-fit=cover，顶栏必须自己让出顶部安全区，否则返回键压在岛下点不到 */
+  padding-top: var(--tingdao-safe-top, env(safe-area-inset-top, 0px));
+  z-index: 40;
+  background: var(--glass);
+  border-bottom: 1px solid var(--line);
+}
+
+.men-topbar-inner,
+.course-topbar-inner {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  height: 48px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.topbar-back,
+.topbar-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--brown);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.topbar-back:active,
+.topbar-share:active {
+  background: var(--soft);
+}
+
+.topbar-share {
+  background: var(--soft);
+  padding: 0 12px;
+  font-size: 13.5px;
+}
+
+.topbar-share svg,
+.topbar-back svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.topbar-title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.read-progress-track {
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.read-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--hl-bar);
+  transition: width 0.12s linear;
+}
+
+/* 2. 主阅读流与英雄头卡（全要素走 rem 随字号档位等比缩放） */
+.app-shell {
+  width: min(100%, 720px) !important;
+  margin: 0 auto !important;
+  padding: 14px 18px calc(92px + env(safe-area-inset-bottom)) !important;
+}
+
+.top-hero {
+  background: var(--hero-bg) !important;
+  color: var(--hero-fg) !important;
+  border: 1px solid var(--hero-border) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 28px var(--shadow-soft) !important;
+  backdrop-filter: none !important;
+  padding: 20px 20px 22px !important;
+  margin-bottom: 18px;
+}
+
+.top-hero .pill,
+.hero-pill {
+  display: inline-block;
+  border-radius: 999px;
+  background: var(--hero-pill-bg) !important;
+  border: 1px solid var(--hero-border);
+  color: var(--hero-sub) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600;
+  letter-spacing: 0.06em !important;
+  padding: 4px 10px !important;
+}
+
+.top-hero h1 {
+  color: var(--hero-fg) !important;
+  font-family: var(--course-serif) !important;
+  font-size: 1.5rem !important;
+  line-height: 1.25 !important;
+  font-weight: 800;
+  white-space: normal !important;
+  margin: 10px 0 4px !important;
+}
+
+body.is-lesson-page .top-hero {
+  display: none !important;
+}
+
+.reader {
+  --reader-padding: 0px !important;
+  margin-top: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.reader-top {
+  display: block !important;
+  padding: 4px 0 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.lesson-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lesson-eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.page-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--soft) !important;
+  color: var(--hl-bar) !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--line);
+  letter-spacing: 0.03em;
+}
+
+.read-time {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.chapter-title {
+  margin: 0 !important;
+  font-size: 1.62rem !important;
+  line-height: 1.26 !important;
+  color: var(--brown) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+  font-family: var(--course-serif) !important;
+}
+
+.chapter-meta,
+.chapter-en-title {
+  margin: 0;
+  padding: 0 0 12px !important;
+  color: var(--muted) !important;
+  font-size: 0.96rem !important;
+  line-height: 1.74 !important;
+}
+
+.chapter-en-title {
+  padding: 2px 0 0 !important;
+}
+
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.lesson-body {
+  padding: 2px 0 8px !important;
+  overflow: visible !important;
+  font-size: 1rem !important;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+/* 3. 本课学习笔记卡 & 完课进度卡（随字号等比缩放） */
+.study-note-card {
+  margin-top: 26px;
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 10px var(--shadow-soft);
+}
+
+.study-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.study-note-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--brown);
+  font-family: var(--course-serif);
+}
+
+.study-note-status {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.study-note-copy {
+  flex: none;
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--brown);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.study-note-copy:active {
+  opacity: 0.8;
+}
+
+.study-note-input {
+  width: 100%;
+  min-height: 5.4rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.96rem !important;
+  line-height: 1.68;
+  resize: vertical;
+  outline: none;
+}
+
+.study-note-input:focus {
+  border-color: var(--hl-bar);
+}
+
+.lesson-finish-card {
+  margin-top: 16px;
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.finish-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.finish-progress-text {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.finish-toggle-btn {
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.finish-toggle-btn.is-done {
+  background: var(--done);
+  border-color: var(--done);
+  color: var(--on-done);
+}
+
+.finish-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.finish-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--done);
+  transition: width 0.25s ease;
+}
+
+.finish-next-btn {
+  width: 100%;
+  min-height: 2.9rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  font-size: 0.98rem !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.finish-next-btn:active {
+  opacity: 0.9;
+}
+
+.course-copyright {
+  color: var(--muted) !important;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin: 20px 0 8px;
+  font-size: 0.8rem !important;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.back-to-resources {
+  margin: 0;
+  text-align: center;
+}
+
+.back-to-resources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--brown) !important;
+  font-size: 0.9rem !important;
+  font-weight: 700;
+}
+
+.back-to-resources svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* 4. 底部操作栏（固定 px，由末尾 /dock-pill.css 统一收成主站同款悬浮胶囊） */
+.bottom-dock {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 45;
+  padding: 0 !important;
+  background: var(--surface) !important;
+  border-top: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  pointer-events: none;
+}
+
+.bottom-dock:has(#appearance-popover:not([hidden])) {
+  z-index: 75 !important;
+}
+
+.bottom-dock .controls {
+  pointer-events: auto;
+  width: min(100%, 720px) !important;
+  margin: 0 auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom)) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.bottom-dock .control-btn {
+  position: relative;
+  height: 52px !important;
+  aspect-ratio: auto !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--brown) !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  cursor: pointer;
+}
+
+.bottom-dock .control-btn:active,
+.bottom-dock .control-btn.is-open {
+  background: var(--soft) !important;
+}
+
+.bottom-dock .control-btn:disabled {
+  color: var(--muted) !important;
+  opacity: 0.36 !important;
+}
+
+.bottom-dock .control-icon {
+  width: 28px !important;
+  height: 28px !important;
+  stroke: currentColor !important;
+  stroke-width: 1.9 !important;
+  flex-shrink: 0;
+}
+
+.dock-label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

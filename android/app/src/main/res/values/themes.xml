@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Tingdao" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cream</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <!-- 启动页：字标居中，底色跟随深浅色 -->
+    <style name="Theme.Tingdao.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/cream</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_wordmark</item>
+        <item name="postSplashScreenTheme">@style/Theme.Tingdao</item>
+    </style>
+    <color name="cream">#FEF8E9</color>
+    <color name="icon_bg">#40200F</color>
+</resources>

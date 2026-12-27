@@ -1,0 +1,494 @@
+/* 经文直出与延伸经文原地展开 */
+.scripture-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.scripture-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--hl-bar) 32%, transparent);
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scripture-chip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.scripture-all-toggle {
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scripture-inline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scripture-inline-box {
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  border-radius: 14px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--hl-bar);
+}
+
+.scripture-inline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.scripture-close-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.verse-line {
+  margin: 4px 0;
+  font-size: 0.98rem;
+  line-height: 1.78;
+}
+
+.verse-line:first-child {
+  margin-top: 0;
+}
+
+.verse-line:last-child {
+  margin-bottom: 0;
+}
+
+.verse-line.verse-gap {
+  margin-top: 8px;
+}
+
+.verse-chapter {
+  margin: 8px 0 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.verse-chapter:first-child {
+  margin-top: 0;
+}
+
+.verse-num {
+  display: inline-block;
+  min-width: 18px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--hl-bar);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.observe-focus {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.95rem;
+  line-height: 1.72;
+}
+
+.related-scriptures {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.related-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 6px;
+}
+
+.related-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.related-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.related-chip svg {
+  width: 13px;
+  height: 13px;
+  color: var(--hl-bar);
+}
+
+.related-chip:hover {
+  border-color: var(--hl-bar);
+  background: var(--hl-bg);
+}
+
+.related-chip.is-open {
+  border-color: var(--hl-bar);
+  background: var(--hl-bg);
+  color: var(--brown);
+}
+
+.related-inline-slot {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 圣经观点解读与时间节切片 */
+.insight-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.insight-list:last-child {
+  margin-bottom: 0;
+}
+
+.insight-item {
+  padding: 0.85rem 0.95rem;
+  border-radius: 14px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--hl-bar);
+}
+
+.insight-head,
+.insight-speaker {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 8px;
+  background: var(--hl-bg);
+  color: var(--brown);
+  font-size: 0.84rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.insight-item p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.78;
+}
+
+.insight-clip-btn {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--hl-bar) 34%, transparent);
+  background: var(--surface);
+  color: var(--brown);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.insight-clip-btn svg {
+  width: 12px;
+  height: 12px;
+  color: var(--hl-bar);
+  flex-shrink: 0;
+}
+
+.insight-clip-btn span {
+  line-height: 1.38;
+}
+
+.insight-clip-btn:hover,
+.insight-clip-btn.is-active {
+  background: var(--hl-bg);
+  border-color: var(--hl-bar);
+}
+
+.insight-clip-btn.is-playing {
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  border-color: var(--cta-bg);
+}
+
+.insight-clip-btn.is-playing svg {
+  color: var(--cta-fg);
+}
+
+.myth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.myth-box {
+  padding: 0.8rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.myth-box.is-truth {
+  background: var(--hl-bg);
+  border-color: color-mix(in srgb, var(--hl-bar) 28%, transparent);
+}
+
+.myth-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  background: var(--soft);
+  color: var(--brown);
+}
+
+.myth-box p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.76;
+}
+
+/* 3 道讨论题与包容提示 */
+.q-list {
+  display: grid;
+  gap: 10px;
+}
+
+.q-card {
+  padding: 0.85rem 0.95rem;
+  border-radius: 14px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.q-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.q-num {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--hl-bar);
+}
+
+.q-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--brown);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.q-card p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.76;
+}
+
+.q-follow {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.inclusive-box {
+  margin-top: 10px;
+  padding: 0.72rem 0.85rem;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px dashed color-mix(in srgb, var(--hl-bar) 40%, transparent);
+  font-size: 0.94rem;
+  line-height: 1.72;
+}
+
+.inclusive-box strong {
+  color: var(--brown);
+}
+
+/* 本周小实验与相关讲道选听卡 */
+.action-row {
+  margin-bottom: 10px;
+}
+
+.action-row:last-child {
+  margin-bottom: 0;
+}
+
+.action-row p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.76;
+}
+
+.action-label {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--brown);
+  margin-bottom: 4px;
+}
+
+.audio-section {
+  margin-top: 14px;
+}
+
+.audio-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.audio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 0.88rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+a.audio-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.audio-card:hover {
+  border-color: var(--hl-bar);
+  transform: translateY(-1px);
+}
+
+.audio-card.is-active {
+  border-color: var(--hl-bar);
+  background: var(--hl-bg);
+}
+
+.audio-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+}
+
+.audio-speaker {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--hl-bar);
+}
+
+.audio-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--brown);
+  line-height: 1.48;
+}
+
+.audio-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.56;
+}
+
+.audio-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.audio-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.4rem 0.92rem;
+  border-radius: 999px;
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.audio-card.is-playing .audio-go {
+  background: var(--done);
+  color: var(--on-done);
+}
+
+.audio-go svg {
+  width: 13px;
+  height: 13px;
+}
+
+.audio-ext-link {
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.audio-ext-link:hover {
+  border-color: var(--hl-bar);
+  color: var(--brown);
+}

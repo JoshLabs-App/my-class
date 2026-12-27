@@ -1,0 +1,87 @@
+name: Tingdao
+options:
+  bundleIdPrefix: app.joshlabs
+  deploymentTarget: { iOS: "17.0" }
+packages:
+  TingdaoPackStore:
+    path: TingdaoPackStore
+settings:
+  base:
+    DEVELOPMENT_TEAM: AJ2998VZH6
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "2.1.1"
+    CURRENT_PROJECT_VERSION: "27"
+targets:
+  Tingdao:
+    type: application
+    platform: iOS
+    sources:
+      - path: Tingdao
+        excludes:
+          - "Resources/web"
+      - path: Tingdao/Resources/web
+        type: folder
+    dependencies:
+      - package: TingdaoPackStore
+        product: TingdaoPackStore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.joshlabs.tingdao
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: 听到
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+    entitlements:
+      path: Tingdao/Tingdao.entitlements
+      properties:
+        com.apple.developer.associated-domains:
+          - "applinks:td.askbible.me"
+        keychain-access-groups:
+          - "$(AppIdentifierPrefix)me.askbible.shared"
+    info:
+      path: Tingdao/Info.plist
+      properties:
+        CFBundleDisplayName: 听到
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryAddUsageDescription: 保存讲道分享图到相册
+        UIBackgroundModes: [audio]
+        UIAppFonts: [TingdaoCover-Bold.ttf, TingdaoCover-Regular.ttf]
+        UILaunchScreen: { UIColorName: "" }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: app.joshlabs.tingdao
+            CFBundleURLSchemes: [tingdao]
+  TingdaoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: TingdaoTests
+    dependencies:
+      - target: Tingdao
+      - package: TingdaoPackStore
+        product: TingdaoPackStore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  TingdaoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [TingdaoUITests]
+    dependencies:
+      - target: Tingdao
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Tingdao:
+    build:
+      targets:
+        Tingdao: all
+    test:
+      targets: [TingdaoTests, TingdaoUITests]

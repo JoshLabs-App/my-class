@@ -1,0 +1,494 @@
+/* 专题课（人物志 / 生活小组）专属业务模块样式
+ * 公共字号缩放、顶栏、底栏、笔记卡、进度卡、外观气泡与弹窗均由 /course-shell/course-base.css 统一提供。 */
+
+.hero-sub {
+  margin: 0 0 14px;
+  color: var(--hero-sub);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.hero-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-progress-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--hero-sub);
+  white-space: nowrap;
+}
+
+.hero-bar-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--hero-bar-track);
+  overflow: hidden;
+}
+
+.hero-bar-fill {
+  height: 100%;
+  width: 0;
+  background: var(--hero-bar-fill);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* 课内精装人物扉页卡 + 去框透明半身立绘（直接引用圣经世界透明底立绘并自然立出底边） */
+.lesson-head-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lesson-head.has-portraits {
+  position: relative;
+  overflow: hidden;
+  padding: 1.1rem 1.15rem 1rem;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--hl-bg) 100%);
+  box-shadow: 0 6px 22px var(--shadow-soft);
+}
+
+.lesson-head.has-portraits .lesson-head-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  column-gap: 16px;
+  row-gap: 8px;
+  align-items: end;
+}
+
+.lesson-head.has-portraits .chapter-title {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+}
+
+.lesson-head.has-portraits .chapter-en-title {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+}
+
+.lesson-head.has-portraits .lesson-portraits {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: end;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin: 0 -0.45rem -1rem 0;
+  position: relative;
+}
+
+.portrait-figure {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: var(--brown);
+  font-weight: 800;
+}
+
+.portrait-figure::before {
+  content: "";
+  position: absolute;
+  inset: 10% 8% 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--hl-bar) 18%, transparent) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.portrait-fallback {
+  font-family: var(--course-serif);
+  font-size: 1.25rem;
+  line-height: 1;
+  opacity: 0;
+  z-index: 1;
+}
+
+.portrait-figure.is-fallback {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.portrait-figure.is-fallback .portrait-fallback {
+  opacity: 1;
+}
+
+.portrait-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, currentColor 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, currentColor 72%, transparent 100%);
+}
+
+.portrait-bust-img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 218%;
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -1%);
+  filter: drop-shadow(0 6px 12px var(--shadow-soft));
+  transition: transform 0.22s ease;
+  pointer-events: none;
+  user-select: none;
+}
+
+.portrait-figure-hero {
+  width: 148px;
+  height: 182px;
+}
+
+.lesson-portraits.is-duo .portrait-figure-hero {
+  width: 106px;
+  height: 154px;
+}
+
+.lesson-portraits.is-duo .portrait-figure-hero + .portrait-figure-hero {
+  margin-left: -22px;
+}
+
+.portrait-figure-card {
+  width: 80px;
+  height: 96px;
+}
+
+.person-pill-stage.is-duo .portrait-figure-card {
+  width: 62px;
+  height: 84px;
+}
+
+.person-pill-stage.is-duo .portrait-figure-card + .portrait-figure-card {
+  margin-left: -18px;
+}
+
+.portrait-chip-name {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--brown);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 559px) {
+  .lesson-head.has-portraits .lesson-head-main {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 10px;
+    align-items: end;
+  }
+
+  .lesson-head.has-portraits .chapter-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .lesson-head.has-portraits .chapter-en-title {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    padding-top: 8px !important;
+    border-top: 1px dashed var(--line);
+  }
+
+  .lesson-head.has-portraits .lesson-portraits {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+  }
+
+  .portrait-figure-hero {
+    width: 118px;
+    height: 142px;
+  }
+
+  .lesson-portraits.is-duo .portrait-figure-hero {
+    width: 86px;
+    height: 124px;
+  }
+
+  .lesson-portraits.is-duo .portrait-figure-hero + .portrait-figure-hero {
+    margin-left: -20px;
+  }
+}
+
+/* 提示开关条 */
+.leader-switch-bar {
+  margin-top: 12px;
+  padding: 0.65rem 0.8rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.leader-switch-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.leader-switch-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.leader-switch-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.leader-switch-btn {
+  border: 0;
+  background: transparent;
+  padding: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.switch-track {
+  display: inline-flex;
+  align-items: center;
+  width: 46px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--track);
+  border: 1px solid var(--line);
+  transition: background 0.2s ease;
+}
+
+.leader-switch-btn[aria-checked='true'] .switch-track {
+  background: var(--switch-on-bg);
+  border-color: var(--switch-on-bg);
+}
+
+.switch-knob {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--switch-knob);
+  box-shadow: 0 1px 3px var(--shadow-soft);
+  transition: transform 0.2s ease;
+}
+
+.leader-switch-btn[aria-checked='true'] .switch-knob {
+  transform: translateX(20px);
+}
+
+/* 通用内容区块（全要素 rem 对齐 MEN 节奏与字号） */
+.course-block {
+  margin-top: 22px;
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 2px 8px var(--shadow-soft);
+}
+
+.course-block:first-child {
+  margin-top: 6px;
+}
+
+.course-block-surface {
+  background: var(--surface);
+}
+
+.course-block-hl {
+  background: var(--hl-bg);
+  border-color: color-mix(in srgb, var(--hl-bar) 28%, transparent);
+}
+
+.course-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.course-sec-title {
+  margin: 0;
+  font-family: var(--course-serif);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--brown);
+  line-height: 1.42;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.course-sec-title svg {
+  width: 18px;
+  height: 18px;
+  color: var(--hl-bar);
+  flex-shrink: 0;
+}
+
+.course-sec-step {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.course-block > p {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.course-block > p:last-child {
+  margin-bottom: 0;
+}
+
+/* 人物志专属：一图看懂三栏特点卡 */
+.trait-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.trait-card {
+  padding: 0.85rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-top: 3px solid var(--hl-bar);
+}
+
+.trait-card.is-struggle {
+  border-top-color: color-mix(in srgb, var(--danger) 68%, var(--line));
+  background: color-mix(in srgb, var(--danger) 4%, var(--surface));
+}
+
+.trait-card.is-god {
+  border-top-color: var(--done);
+  background: var(--cream);
+}
+
+.trait-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--brown);
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.trait-card.is-god .trait-tag {
+  background: var(--done);
+  color: var(--on-done);
+}
+
+.trait-card p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.76;
+}
+
+/* 生活小组专属：破冰三选一 */
+.ice-prompt {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--brown);
+  line-height: 1.75;
+}
+
+.ice-options {
+  display: grid;
+  gap: 8px;
+}
+
+.ice-opt {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0.72rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ice-opt:hover {
+  border-color: var(--hl-bar);
+}
+
+.ice-opt.is-picked {
+  background: var(--hl-bg);
+  border-color: var(--hl-bar);
+  box-shadow: 0 2px 8px var(--shadow-soft);
+}
+
+.ice-key {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--soft);
+  color: var(--brown);
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.ice-opt.is-picked .ice-key {
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+}
+
+.library-topics {
+  margin-top: 14px;
+}
+
+.library-topics .course-sec-step {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.library-topics .related-chip {
+  text-decoration: none;
+}

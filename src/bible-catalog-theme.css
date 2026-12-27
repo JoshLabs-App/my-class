@@ -1,0 +1,31 @@
+/* 共用圣经目录在听到里的主题：只给 --bcat-* 变量，样式本身在 src/shared/bible-catalog（正本在 01AskBible） */
+.bcat-root {
+  --bcat-z: 60;
+  --bcat-backdrop: var(--backdrop);
+  --bcat-panel-bg: var(--cream);
+  --bcat-panel-image: none;
+  --bcat-panel-border: var(--line);
+  --bcat-shadow: var(--ink);
+  --bcat-ink: var(--ink);
+  --bcat-ink-2: var(--muted);
+  --bcat-ink-3: var(--muted);
+  --bcat-title-ink: var(--brown);
+  --bcat-footer-ink: var(--muted);
+  --bcat-on-accent: var(--surface);
+  --bcat-line: var(--line);
+  --bcat-surface: var(--surface);
+  --bcat-button-bg: var(--surface);
+  --bcat-focus: var(--hl-bar);
+  --bcat-body-height: min(600px, 66vh);
+  --bcat-pad-bottom: calc(0.85rem + var(--safe-b));
+  /* 铺满到底栏（和迷你播放条）上沿：和页面自己的底部留白同一个数 */
+  --bcat-embed-bottom: var(--view-pb);
+  --bcat-embed-height: 100vh;
+  margin: 10px -6px 0;
+}
+
+@supports (height: 100dvh) {
+  .bcat-root {
+    --bcat-embed-height: 100dvh;
+  }
+}

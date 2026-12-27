@@ -1,0 +1,33 @@
+# CI for the open-source snapshot.
+# Content data is excluded from this repo, so CI builds/checks code only
+# (empty structure / example data where a build needs input).
+# Security: no secrets are used or needed; fork PRs get no secrets;
+# pull_request_target is intentionally NOT used.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install (esbuild only; catalog data is excluded)
+        run: npm ci --ignore-scripts
+      - name: Unit tests that do not need the sermon catalog
+        # Catalog-dependent tests are excluded with the catalog data.
+        run: node --test tests/*.test.mjs
+      - name: Syntax check workers + course shell
+        run: |
+          for f in $(find workers public/course-shell -name '*.js'); do node --check "$f"; done
