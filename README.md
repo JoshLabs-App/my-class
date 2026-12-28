@@ -1,14 +1,21 @@
-# Tingdao 听到 (open-source snapshot)
+# Tingdao 听到
 
 A sermon listening app: web player, native iOS/Android/desktop shells, and Cloudflare sync/library workers.
 
 讲道聆听应用：Web 播放器、iOS/Android/桌面原生壳、Cloudflare 同步与资源库 Worker。
 
-> This repository is a clean open-source snapshot: **code and empty content
-> structure only**, with no commit history. Content data, internal documents
-> and credentials are excluded.
+> This is the **main repository** for this project (migrated 2026-12-27
+> from the former private repo, now frozen as the private archive
+> `my-class-old`). It contains **code and empty content structure only**:
+> the sermon catalog, transcripts, audio, course content and internal docs are excluded and kept private.
+> Live site: https://td.askbible.me — deployment is unchanged (maintainer
+> publishes from Mac; this repo does not auto-deploy).
 >
-> 本仓为干净开源快照：**只含代码与空内容结构**，无提交历史；内容数据、内部文档与凭证均已排除。
+> 本仓为本项目的**主仓**（2026-12-27 自原私有仓迁移，原仓已冻结为
+> 私有归档 `my-class-old`）。本仓**只含代码与空内容结构**：
+> 讲道目录、文字稿、音频、课程内容与内部文档已排除并保留私有。
+> 线上站点：https://td.askbible.me；部署路线不变（维护者 Mac 直传，
+> 本仓不自动部署）。
 
 ## Run / 运行
 
