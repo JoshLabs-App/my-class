@@ -44,10 +44,11 @@ export function checkArtifact(dist = path.join(root, 'dist')) {
   // D-317：构建后的主包里底栏配置地址必须带本次构建号
   const appJs = fs.readFileSync(path.join(dist, 'app.js'), 'utf8');
   if (!appJs.includes(`shell-tabs.json?v=${version}`)) throw new Error('dist/app.js 的底栏配置地址没带本次构建号，老用户会拿到旧底栏');
-  // 神学栏暂时撤下（D-359）：4 个 Tab；恢复时改回 5 个、神学在书卷与课外之间
-  if (tabCount !== 4) throw new Error(`底部导航必须严格为 4 个 Tab（神学暂时撤下，D-359），实际检测到 ${tabCount} 个`);
-  // 神学只给管理员（D-362）：公开底栏不放，管理员登录后由 src/theology-gate.ts 在网页里补
-  if (html.includes('data-tab="theology"')) throw new Error('神学只给管理员（D-362），公开底栏不该有「神学」');
+  // 底栏 5 个 Tab（听道/书卷/神学/课外/我的，与 shell-tabs.json 一致）；
+  // 静态 HTML 首帧就带 tabbar--with-labels，不等异步配置补标签（体验官 P1 首帧闪烁）
+  if (tabCount !== 5) throw new Error(`底部导航必须严格为 5 个 Tab，实际检测到 ${tabCount} 个`);
+  if (!html.includes('tabbar tabbar--with-labels')) throw new Error('底栏首帧必须带 tabbar--with-labels，标签不等异步配置');
+  if (!html.includes('data-tab="theology"')) throw new Error('底栏首帧必须含神学槽，与 shell-tabs.json 一致');
   if (html.includes('id="medal"') || html.includes('esm.sh/@supabase')) {
     throw new Error('构建产物仍残留已废弃的奖牌节点或外部 Supabase SDK');
   }

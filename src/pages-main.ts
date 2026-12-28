@@ -103,7 +103,16 @@ export function seriesLastPlayed(s: SeriesItem): number {
   return m;
 }
 export function nextUnfinishedInSeries(s: SeriesItem): LessonItem | null {
-  return s.lessons.find((l) => !store.isFinished(l.id)) || null;
+  // 口径统一（体验官 P1）：有在听未完的一课时，「下一课/接着听」就是续播条那一课
+  // （最近播放且未听完），不是跳回第一个未听完的课；没有在听的才取第一个未听完。
+  let resume: LessonItem | null = null;
+  let resumeAt = 0;
+  for (const l of s.lessons) {
+    if (store.isFinished(l.id)) continue;
+    const at = store.progress(l.id)?.lastPlayed || 0;
+    if (at > resumeAt) { resume = l; resumeAt = at; }
+  }
+  return resume || s.lessons.find((l) => !store.isFinished(l.id)) || null;
 }
 export function activeSeriesList(): Array<{ book: BookItem; series: SeriesItem; lastAt: number }> {
   const out: Array<{ book: BookItem; series: SeriesItem; lastAt: number }> = [];
