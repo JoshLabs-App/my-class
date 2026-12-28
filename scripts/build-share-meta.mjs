@@ -8,6 +8,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DUPLICATED_ROUNDS = new Set(['彼得前后书', '使徒行传']);
+// 与配音室 src/canon.mjs MIXED_TEACHER_SERIES 保持一致：潘立群代讲的约翰福音上10、下2
+// 按官网顺序并入高路牧师系列重编号（第10课、第14课），不单独成系列。
+const MIXED_TEACHER_SERIES = [
+  { category: '新约', name: '约翰福音', seriesTeacher: '高路牧师', guestTeachers: new Set(['潘立群']) },
+];
+function seriesTeacherFor(book, lesson) {
+  const rule = MIXED_TEACHER_SERIES.find((r) => r.category === book.category && r.name === book.name);
+  if (rule && (lesson.teacherName === rule.seriesTeacher || rule.guestTeachers.has(lesson.teacherName))) {
+    return rule.seriesTeacher;
+  }
+  return lesson.teacherName;
+}
 const KEY_ALIASES = { '1do13ct': 'vxawws', '1p6zq7l': '1moscji', '19m5q1b': '1lssmvp' };
 const SPEAKER_AVATAR = {
   特会讲员小组: 'panel',
@@ -125,7 +137,7 @@ function renumber(b0) {
   }
   const numbered = /^([上下]\s*\d+|第\d+课.*)$/;
   const redo = new Set();
-  for (const [t, ls] of groupBy(b.lessons, (l) => l.teacherName)) {
+  for (const [t, ls] of groupBy(b.lessons, (l) => seriesTeacherFor(b, l))) {
     if (ls.every((l) => numbered.test(l.label)) && (ls.some((l) => /[上下]/.test(l.label)) || dropRepeatedRound(ls).length < ls.length)) {
       redo.add(t);
     }
@@ -135,9 +147,10 @@ function renumber(b0) {
   return {
     ...b,
     lessons: b.lessons.map((l) => {
-      if (!redo.has(l.teacherName)) return l;
-      n[l.teacherName] = (n[l.teacherName] || 0) + 1;
-      return { ...l, label: `第${n[l.teacherName]}课`, title: `第 ${n[l.teacherName]} 课` };
+      const t = seriesTeacherFor(b, l);
+      if (!redo.has(t)) return l;
+      n[t] = (n[t] || 0) + 1;
+      return { ...l, label: `第${n[t]}课`, title: `第 ${n[t]} 课` };
     }),
   };
 }

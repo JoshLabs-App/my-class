@@ -78,6 +78,8 @@ export function lessonRow(l: LessonItem, index: number, badge: string | null = n
   else lead = `<div class="lead-num">${l.seriesFlat ? l.idx : index}</div>`;
   const parts: string[] = l.day ? [l.day] : [];
   if (l.seriesFlat) parts.unshift(spName(l.speakerName));
+  // 代讲课标注本课讲员（如约翰福音上10、下2 潘立群并入高路牧师系列）
+  else if (l.teacherName && l.teacherName !== l.seriesTeacher) parts.unshift(l.teacherName);
   if (now && frac > 0 && !finished) parts.push(`听到 ${Math.floor(frac * 100)}%`);
   else {
     if (l.fileUrl) parts.push(l.pdfLabel || '讲章');
