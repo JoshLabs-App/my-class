@@ -8,8 +8,8 @@ import { getNativeHost, getPackChannel } from './native-bridge.ts';
 import { $navbar, APP_SEMVER, BUILD_HASH, applyFontTier, catalog, currentFontTier, currentPalette, player, pushUi, store, sync, ui, updateUi } from './runtime.ts';
 import { findOffline, listOffline, readLocal } from './store.ts';
 import { theologyState } from './theology-progress.ts';
-import { PATHS_COUNT, PATHS_COUNT_HINT, homeWeeklySection } from './library-guides.ts';
-import { homeTopicsSection, topicsBrowse } from './topic-links.ts';
+import { homeWeeklySection } from './library-guides.ts';
+import { homeTopicsSection } from './topic-links.ts';
 import { clock, esc } from './transcript.ts';
 import type { BookItem, LessonItem, SeriesItem } from './types.ts';
 import {
@@ -364,15 +364,16 @@ export const histLessonRow = ([l, p]: [LessonItem, { finished?: boolean; lastPla
 /** 第一层入口：按圣经 / 按主题，并排同等醒目；首页和书卷页共用。active 为当前所在（首页传 null）。
  * 原下面一整行「更多：讲员 · 专辑 · 主日 · 英文」2026-12-27 JOSHUA 要求去掉让书卷页更紧凑；
  * 讲员/专辑/主日/英文入口在首页「更多」卡等处保留，'more' 层本身不删。 */
-export function entryPair(active: 'bible' | 'topic' | 'more' | null): string {
-  const one = (v: 'bible' | 'topic', title: string, sub: string) =>
+export function entryPair(active: 'bible' | 'more' | null): string {
+  const one = (v: 'bible' | 'more', title: string, sub: string) =>
     `<button class="entry${active === v ? ' on' : ''}" type="button" data-action="browse" data-v="${v}" aria-pressed="${active === v}"><strong>${title}</strong><span>${sub}</span></button>`;
-  return `<div class="entry-pair" role="group" aria-label="找讲道的方式">${one('bible', '按圣经', '66 卷书，每章的讲道')}${one('topic', '按主题', '男人 · 女人 · 婚姻 · 苦难')}</div>`;
+  return `<div class="entry-pair" role="group" aria-label="找讲道的方式">${one('bible', '按圣经', '66 卷书，每章的讲道')}${one('more', '更多讲道', '主日 · 专辑 · 讲员 · 英文')}</div>`;
 }
 
 /** 当前书卷页在哪一层：没存过就按已存的分类和讲员推（选过讲员 / 专辑 / 主日 / 英文的老用户落在「更多」） */
-function currentBrowse(): 'bible' | 'topic' | 'more' {
-  if (ui.browse === 'bible' || ui.browse === 'topic' || ui.browse === 'more') return ui.browse;
+function currentBrowse(): 'bible' | 'more' {
+  // 旧存的 'topic'（按主题）已迁神学页，落回按圣经
+  if (ui.browse === 'bible' || ui.browse === 'more') return ui.browse;
   return !ui.speaker && BIBLE_CATS.includes(ui.category) ? 'bible' : 'more';
 }
 const BIBLE_CATS = ['旧约', '新约'];
@@ -381,7 +382,6 @@ const BIBLE_CATS = ['旧约', '新约'];
 export function pageBooks(): string {
   navLarge('书卷', searchBtn);
   const mode = currentBrowse();
-  if (mode === 'topic') return entryPair('topic') + topicsBrowse();
   if (mode === 'bible') {
     const cat = BIBLE_CATS.includes(ui.category) ? ui.category : '新约';
     // 共用圣经目录（按需加载，app.ts 重画后挂上）
@@ -471,11 +471,8 @@ export function pageExtra(): string {
     chapterCount,
   });
   const portSub = (n: number, g: string) => `旧约到新约 ${n} 位圣经${g} · 人物特点、圣经解读与讲道直听`;
-  const theologyMod = mk('theology', '系统课程', '45 门课 · 起步、旧约、新约、信仰、服事、传福音 6 条学习路线', '课程', '#/theology', 45);
-  const libraryMod = mk('library', '神学主题库', '男人、女人、婚姻、苦难、福音、称义、末世等主题 · 讲道综述与原文出处', '主题', '#/topics', 79);
-  const pathsMod = mk('paths', '学习路径', PATHS_COUNT_HINT, '路径', '#/paths', PATHS_COUNT);
-  // 主题库放第一张：它是横跨讲道、男女课程的入口，比各门课程更常被直接找；系统课程紧随其后
-  const mods = [libraryMod, pathsMod, theologyMod, ...catalog.readingModules
+  // 课外只留专题课程包（2026-12-28 三页分工）：神学主题库/主题精选路径/系统课程已迁神学页
+  const mods = [...catalog.readingModules
     .filter((m) => m.id !== JOHN_MOD)
     .flatMap((m) =>
       m.id === 'women'

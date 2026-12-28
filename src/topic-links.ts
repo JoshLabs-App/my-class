@@ -88,7 +88,7 @@ function genderSection(list: TopicInfo[]): string {
   }).join('');
 }
 
-/** 「按主题」整块：男人 / 女人置顶，其后最多人讲的一排，再是按分类排的全部主题（紧凑网格）。书卷页和主题库页共用 */
+/** 「按主题」整块：男人 / 女人置顶，其后最多人讲的一排，再是按分类排的全部主题（紧凑网格）。神学页主题区和主题库页（#/topics 旧路由）共用 */
 export function topicsBrowse(): string {
   const list = topicList();
   if (!list) return topicsFailed() ? `<p class="empty">暂时打不开主题库，请稍后再试</p>` : `<p class="empty">正在载入…</p>`;
@@ -114,7 +114,7 @@ export function homeTopicsSection(): string {
   const pinned = ['manhood', 'womanhood'].map((id) => open.find((t) => t.id === id)).filter((t): t is TopicInfo => Boolean(t));
   const hot = [...pinned, ...open.filter((t) => !pinned.includes(t))].slice(0, 10);
   if (!hot.length) return '';
-  return `<h2 class="section-title between"><span>神学主题</span><button class="section-more" type="button" data-action="browse" data-v="topic">全部主题</button></h2>${topicChipRow(hot)}`;
+  return `<h2 class="section-title between"><span>神学主题</span><a class="section-more" href="#/theology">全部主题</a></h2>${topicChipRow(hot)}`;
 }
 
 /** 搜索：空搜索时给热门神学主题；有关键词时列出名称或简介命中的主题 */

@@ -12,6 +12,8 @@ import { THEOLOGY_ORIGIN as SX, isTheologyDone, setTheologyLast, setTheologyQuiz
 import { esc } from './transcript.ts';
 import type { LessonItem } from './types.ts';
 import { ICON, card, cover, progressLine, renderMarkdown, row, sectionTitle } from './ui-kit.ts';
+import { topicsBrowse } from './topic-links.ts';
+import { PATHS_COUNT_HINT } from './library-guides.ts';
 
 interface IndexLesson {
   n: number;
@@ -432,6 +434,7 @@ function pageHomeTheology(): string {
   if (!v) return html + loadingOr('正在加载学习路线…');
   if (!v.routes.length) return html + `<p class="empty">还没有学习路线</p>`;
   const r = selectedRoute(v.routes);
+  html += sectionTitle('系统课程');
   html += seg(
     v.routes.map((x): [string, string] => [x.id, routeTab(x)]),
     r.id,
@@ -440,6 +443,10 @@ function pageHomeTheology(): string {
   );
   html += routeBody(r);
   html += controversyEntry();
+  // 主题讲道（2026-12-28 三页分工自书卷/课外迁入）：79 主题库 + 主题精选路径（原「学习路径」改名，与系统课学习路线区分）
+  html += sectionTitle('主题讲道');
+  html += card(row({ href: '#/paths', title: '主题精选路径', caption: PATHS_COUNT_HINT, lead: `<div class="lead-icon">${ICON.doc}</div>`, trail: ICON.chev }));
+  html += topicsBrowse();
   return html;
 }
 

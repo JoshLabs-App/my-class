@@ -508,11 +508,11 @@ export function pageSearch(): string {
 }
 
 export function pagePaths(): string {
-  navInline('学习路径');
+  navInline('主题精选路径');
   return pathsIndexHtml();
 }
 export function pagePath(arg: string): string {
-  navInline('学习路径');
+  navInline('主题精选路径');
   return pathHtml(arg);
 }
 

@@ -78,7 +78,7 @@ export function pathsForTopicSection(topicId: string): string {
   const d = pathsData();
   const hit = d?.paths.filter((p) => p.topics.includes(topicId)) || [];
   if (!hit.length) return '';
-  return sectionTitle('学习路径') + card(hit.map((p) => row({ href: `#/path/${esc(p.id)}`, title: p.title, caption: `${p.steps.length} 步 · ${p.sub}`, trail: ICON.chev })).join(''));
+  return sectionTitle('主题精选路径') + card(hit.map((p) => row({ href: `#/path/${esc(p.id)}`, title: p.title, caption: `${p.steps.length} 步 · ${p.sub}`, trail: ICON.chev })).join(''));
 }
 
 const pathRow = (p: GPath): string => row({ href: `#/path/${esc(p.id)}`, title: p.title, caption: `${p.steps.length} 步 · ${p.summary}`, trail: ICON.chev });
