@@ -1,10 +1,10 @@
 // 全站共用「听到 App」底部悬浮条（单一来源：主站、MEN、JOHN、strong-home 都引用这一份）
-// App 内（原生壳）不显示；点 × 后 30 天不再出现；点「打开」去 /about.html 安装页
+// App 内（原生壳）不显示；点 × 后永久不再出现（localStorage）；点「打开」去 /about.html 安装页
 // <script src="/app-bar.js" data-bottom="CSS 表达式"> 可改离底距离（主站要让出底栏）
 (function () {
   if (window.__TINGDAO_NATIVE__ || /Tingdao/i.test(navigator.userAgent) || document.documentElement.dataset.embed === '1' || /[?&]embed=1(?:&|$)/.test(location.search)) return;
   var KEY = 'td-app-bar-closed';
-  try { var t = +localStorage.getItem(KEY); if (t && Date.now() - t < 30 * 864e5) return; } catch (e) {}
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
   var me = document.currentScript;
   var bottom = (me && me.dataset.bottom) || '10px';
   var css = '.td-app-bar{position:fixed;left:10px;right:10px;z-index:70;bottom:calc(' + bottom + ' + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:14px;background:var(--hero-bg);color:var(--hero-fg);border:1px solid var(--hero-border);box-shadow:0 8px 22px var(--shadow-float);font:14px/1.3 -apple-system,"PingFang SC",sans-serif}' +
@@ -16,6 +16,7 @@
     '.td-app-bar-close{flex:none;width:32px;height:32px;padding:6px;border:0;background:none;color:inherit;opacity:.8}' +
     '.td-app-bar-close svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}' +
     'body:has(#sheet:not([hidden])) .td-app-bar{display:none}' + // 弹窗打开时让开，不然会盖住登录窗口的发送按钮
+    'body:has(#mini:not([hidden])) .td-app-bar{bottom:calc(' + bottom + ' + 112px + env(safe-area-inset-bottom))}' + // 迷你播放器在时上移避开，不压播放器文字（巡检 P1）
     'body.has-td-app-bar:not(:has(.bottom-dock)):not(:has(.tabbar)){padding-bottom:calc(76px + env(safe-area-inset-bottom))}';
   function mount() {
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);

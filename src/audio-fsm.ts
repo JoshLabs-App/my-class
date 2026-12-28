@@ -92,6 +92,7 @@ export class AudioEngine {
   private mediaSyncAt = 0;
   private switchGuardUntil = 0;
   private resolvingOfflineGen = 0;
+  private loadWatchdog: ReturnType<typeof setTimeout> | null = null;
 
   hasOffline: ((lesson: LessonItem, alt: string) => boolean) | null = null;
   peekOfflineUrl: ((lesson: LessonItem, alt: string) => string | null) | null = null;
@@ -418,6 +419,22 @@ export class AudioEngine {
     this.updateMediaSession();
   }
 
+  // 加载看门狗：点了播放 12 秒还没真正出声（网络挂起/源无响应）就进 error 态，
+  // 界面给出「没播出来，点这里重试」，不让用户对着无声页面干等（巡检 P0）。
+  private armLoadWatchdog(): void {
+    if (this.loadWatchdog) clearTimeout(this.loadWatchdog);
+    const gen = this.loadGen;
+    this.loadWatchdog = setTimeout(() => {
+      this.loadWatchdog = null;
+      if (gen !== this.loadGen || this.userPaused) return;
+      if ((this.state === 'loading' || this.state === 'intro') && this.audio.paused) {
+        this.stalled = false;
+        this.state = 'error';
+        this.onUiUpdate?.();
+      }
+    }, 12000);
+  }
+
   play(lesson: LessonItem, fromSec: number | null = null): void {
     this.clearIdleWarm();
     const resolved = this.catalog.lessonsById.get(lesson.id) || lesson;
@@ -460,6 +477,7 @@ export class AudioEngine {
     }
     this.userPaused = false;
     this.systemInterrupted = false;
+    this.armLoadWatchdog();
     this.audio.play().catch((err) => {
       if (allowFallback && err?.name === 'NotAllowedError' && this.sb && this.current) {
         this.flipDecks();
@@ -468,8 +486,9 @@ export class AudioEngine {
         return;
       }
       if (err?.name !== 'AbortError') {
+        // 自动播放被拦/源打不开都进 error 态给重试入口，不再静默停在 paused（巡检 P0）
         this.stalled = false;
-        this.state = this.audio.error ? 'error' : 'paused';
+        this.state = 'error';
         this.onUiUpdate?.();
       }
     });
@@ -598,6 +617,7 @@ export class AudioEngine {
 
     el.addEventListener('playing', () => {
       if (!isMain()) return;
+      if (this.loadWatchdog) { clearTimeout(this.loadWatchdog); this.loadWatchdog = null; }
       this.switchGuardUntil = 0;
       this.stalled = false;
       this.userPaused = false;

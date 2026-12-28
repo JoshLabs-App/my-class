@@ -66,7 +66,7 @@ function mountFloatingAppDownloadPrompt(url: URL): boolean {
   const fromAskBible = url.searchParams.get('from') === 'askbible';
   if (standalone && !(isNative && fromAskBible)) return false;
   try {
-    if (window.sessionStorage.getItem(FLOAT_APP_DISMISS_KEY) === '1') return false;
+    if (window.localStorage.getItem(FLOAT_APP_DISMISS_KEY) === '1') return false;
   } catch {}
   if (!fromAskBible && !url.searchParams.has('l') && !url.searchParams.has('b')) return false;
 
@@ -119,7 +119,7 @@ function mountFloatingAppDownloadPrompt(url: URL): boolean {
     'click',
     () => {
       try {
-        window.sessionStorage.setItem(FLOAT_APP_DISMISS_KEY, '1');
+        window.localStorage.setItem(FLOAT_APP_DISMISS_KEY, '1');
       } catch {}
       document.body.classList.remove('install-float-open');
     },

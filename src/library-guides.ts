@@ -45,6 +45,12 @@ export function weekIndex(start: string, n: number, now = new Date()): number {
 }
 
 const meta = (x: GItem): string => [x.s, x.d].filter(Boolean).join(' · ');
+// 导读标题是内容题（如「诗篇第一篇」），实际课名可能是「诗篇 · 第 2 课」且带片头跳过秒数；
+// 行内明示实际课名，点进去标题对得上（巡检 P1）。
+const actualTitle = (x: GItem): string => {
+  const l = x.a ? catalog.lessonsByShort.get(x.a) : undefined;
+  return l ? ` · ${l.bookName} ${l.title}` : '';
+};
 
 function itemHref(x: GItem): string {
   const lesson = x.a ? catalog.lessonsByShort.get(x.a) : undefined;
@@ -65,7 +71,7 @@ export function homeWeeklySection(): string {
   const w = d.weeks[weekIndex(d.start, d.weeks.length)];
   const link = w.kind === 'topic' ? `#/topic/${esc(w.id)}` : bookLinkFor(w.name);
   const head = `<h2 class="section-title between"><span>本周导读 · ${esc(w.name)}</span>${link ? `<a class="text-btn" href="${link}">${w.kind === 'topic' ? '看主题' : '看这卷书'}</a>` : ''}</h2>`;
-  const body = w.items.map((x) => row({ href: itemHref(x), title: x.t, caption: `${meta(x)}：${x.l}`, cls: 'wrap', trail: ICON.chev })).join('');
+  const body = w.items.map((x) => row({ href: itemHref(x), title: x.t, caption: `${meta(x)}${actualTitle(x)}：${x.l}`, cls: 'wrap', trail: ICON.chev })).join('');
   return `${head}<p class="body-text" style="margin:0 0 8px">${esc(w.intro)}</p>${card(body)}`;
 }
 
@@ -125,7 +131,7 @@ export function pathHtml(arg: string): string {
   const p = d.paths.find((x) => x.id === decodeURIComponent(arg.split('?')[0]));
   if (!p) return `<p class="empty">没有找到这条学习路径</p>`;
   const steps = p.steps
-    .map((x, n) => row({ href: itemHref(x), title: x.t, caption: `${x.n || x.l}（${meta(x)}）`, cls: 'wrap', lead: `<div class="lead-num">${n + 1}</div>`, trail: ICON.chev }))
+    .map((x, n) => row({ href: itemHref(x), title: x.t, caption: `${x.n || x.l}（${meta(x)}${actualTitle(x)}）`, cls: 'wrap', lead: `<div class="lead-num">${n + 1}</div>`, trail: ICON.chev }))
     .join('');
   const topic = p.topics[0];
   return (

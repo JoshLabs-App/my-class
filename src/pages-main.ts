@@ -256,11 +256,23 @@ export function pageHome(): string {
 
   // 主页上方「当前播放/继续上次听道」大卡 2026-12-27 JOSHUA 要求整块去掉；
   // 当前播放只剩主页底部播放条。resumeLesson 仍用于下面「从一卷书开始」的显隐判断。
-  if (!resumeLesson && catalog.ready) {
+  if (catalog.ready) {
     const todayIso = new Date().toLocaleDateString('en-CA');
     const latest = catalog.latestLesson(todayIso);
-    if (latest) {
-      html += `<section class="hero"><p class="hero-sub">最新讲道 · ${esc(spName(latest.speakerName))}</p><h2 class="hero-title">${esc(fullLessonTitle(latest))}</h2><p class="hero-sub">${esc([latest.day, latest.edition].filter(Boolean).join(' · '))}</p><button class="btn" type="button" data-action="play" data-id="${latest.key}">${ICON.play} 开始听</button></section>`;
+    // 点「开始听」后立刻有历史记录，旧逻辑会把 hero 整块撤掉，用户看不到任何反馈（巡检 P0）；
+    // 当前课就是最新讲道时保留 hero，按钮随播放状态变：加载中 / 正在播放 / 失败重试。
+    if (latest && (!resumeLesson || player.current?.id === latest.id)) {
+      const cur = player.current?.id === latest.id;
+      const btn = !cur
+        ? `<button class="btn" type="button" data-action="play" data-id="${latest.key}">${ICON.play} 开始听</button>`
+        : player.loadFailed
+          ? `<button class="btn" type="button" data-action="play" data-id="${latest.key}">没播出来，点这里重试</button>`
+          : player.isBuffering
+            ? `<button class="btn" type="button" data-action="toggle" aria-busy="true">${ICON.spinner} 正在加载…</button>`
+            : player.isPlaying
+              ? `<button class="btn" type="button" data-action="toggle">${ICON.pause} 正在播放 · 点按暂停</button>`
+              : `<button class="btn" type="button" data-action="toggle">${ICON.play} 继续听</button>`;
+      html += `<section class="hero"><p class="hero-sub">最新讲道 · ${esc(spName(latest.speakerName))}</p><h2 class="hero-title">${esc(fullLessonTitle(latest))}</h2><p class="hero-sub">${esc([latest.day, latest.edition].filter(Boolean).join(' · '))}</p>${btn}</section>`;
     }
   }
 

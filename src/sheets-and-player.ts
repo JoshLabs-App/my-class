@@ -223,7 +223,7 @@ export function renderMini(): void {
     $mini,
     `<div class="mini-body" data-action="open-player" role="button" tabindex="0" aria-label="打开播放页">` +
       `${thumb}` +
-      `<div class="mini-text"><div class="mini-title">${esc(fullLessonTitle(c))}</div><div class="mini-sub">${esc(c.teacher)}</div></div>` +
+      `<div class="mini-text"><div class="mini-title">${esc(fullLessonTitle(c))}</div><div class="mini-sub">${player.loadFailed ? '没播出来，点播放键重试' : player.isBuffering ? '正在加载…' : esc(c.teacher)}</div></div>` +
       transportHtml({ style: 'mini', playing: player.isPlaying, buffering: player.isBuffering, icons: ICON }) +
       `</div>` +
       `<div class="mini-foot"><div id="mini-progress">${progressLine(v)}</div><span class="mini-time">${timeStr}</span></div>`,
