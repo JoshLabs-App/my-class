@@ -262,7 +262,8 @@ function render(): void {
 
   paintView(html);
   if (name in ROOTS) nav.tab = ROOTS[name];
-  else if (name === 'resources' || name === 'theology') nav.tab = 'extra';
+  else if (name === 'theology') nav.tab = 'theology';
+  else if (name === 'resources') nav.tab = 'extra';
   else if (name === 'apps') nav.tab = 'study';
 
   document.querySelectorAll<HTMLElement>('.tab').forEach((t) => {

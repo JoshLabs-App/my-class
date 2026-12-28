@@ -56,7 +56,7 @@
 .lead-icon.act { width: 32px; height: 32px; border-radius: 50%; background: var(--soft); }
 .lead-icon.act svg { width: 16px; height: 16px; }
 /* 管理员数据条（D-62） */
-.admin-strip { margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.admin-strip { margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .admin-head { font-size: 0.75rem; color: var(--muted); margin-bottom: 8px; }
 .admin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 12px; }
 .admin-cell { display: flex; flex-direction: column; min-width: 0; }
@@ -232,9 +232,9 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 .lesson-title { font-family: 'TingdaoTitle', var(--font); font-size: 1.75rem; color: var(--brown); margin: 4px 0; line-height: 1.25; }
 
 .stats { display: flex; gap: 10px; margin-bottom: 16px; }
-.stat { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 14px; }
-.stat b { display: block; font-size: 1.375rem; color: var(--brown); }
-.stat span { font-size: 0.8125rem; color: var(--muted); }
+.stat { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 14px 10px; }
+.stat b { display: block; font-size: clamp(1rem, 5.2vw, 1.375rem); color: var(--brown); white-space: nowrap; }
+.stat span { font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
 
 .switch { position: relative; width: 51px; height: 31px; border-radius: 999px; background: var(--track); box-shadow: inset 0 0 0 1px var(--line); flex: none; transition: background 0.2s; }
 .switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: var(--switch-knob); box-shadow: 0 2px 4px var(--shadow-float); transition: transform 0.2s; }
@@ -787,5 +787,3 @@ html.ime-open .tabbar { display: none !important; }
 .entry span { font-size: 0.75rem; line-height: 1.4; color: var(--muted); }
 .entry.on { background: var(--cta-bg); border-color: transparent; color: var(--cta-fg); }
 .entry.on span { color: var(--cta-fg); opacity: 0.8; }
-.entry-more { display: block; margin: 8px 0 0 auto; font-size: 0.8125rem; color: var(--muted); }
-.entry-more.on { color: var(--ink); font-weight: 600; }

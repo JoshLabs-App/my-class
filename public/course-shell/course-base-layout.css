@@ -548,3 +548,10 @@ body.is-lesson-page .top-hero {
   white-space: nowrap !important;
   border: 0 !important;
 }
+
+/* 触屏地板：壳注入的 --tingdao-safe-top 只写进当前文档，整页跳到独立包后变量丢失、env() 在全屏 WKWebView 为 0（2026-12-27 女性专题返回键仍被刘海挡）；触屏设备顶部至少让 47px，桌面不加。壳层已改 atDocumentStart 注入，下次 iOS 发版后变量恒在，地板只作兜底。 */
+@media (pointer: coarse) {
+  .men-topbar,
+  .course-topbar { padding-top: max(47px, var(--tingdao-safe-top, 0px), env(safe-area-inset-top, 0px)); }
+  html { scroll-padding-top: calc(64px + max(47px, var(--tingdao-safe-top, 0px), env(safe-area-inset-top, 0px))); }
+}

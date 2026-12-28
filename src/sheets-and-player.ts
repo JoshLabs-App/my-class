@@ -5,7 +5,7 @@ import { PROD_ORIGIN, avatarSlugFor, spName, speakerCoverSlug } from './catalog.
 import { absMedia } from './endpoints.ts';
 import { likeLabel, onFeedRequireLogin } from './feeds.ts';
 import { isNativeShell, shareImageViaNative, shareViaNative } from './native-bridge.ts';
-import { $mini, $player, $sheet, $transcript, catalog, flushDirtyView, offlineUi, player, scheduleRender, store, sync, toast, ui } from './runtime.ts';
+import { $mini, $player, $sheet, $transcript, catalog, flushDirtyView, offlineUi, parseRoute, player, scheduleRender, store, sync, toast, ui } from './runtime.ts';
 import { findOffline, offlineKey } from './store.ts';
 import { generateNicknames } from './sync.ts';
 import { TranscriptController, clock, copyToClipboard, esc } from './transcript.ts';
@@ -205,8 +205,11 @@ export const shareSheet = {
 
 export function renderMini(): void {
   const c = player.current;
-  $mini.hidden = !c;
-  if (!c) return;
+  // 播放条只在主页显示（2026-12-27 JOSHUA 拍板）：去其他页收起只是不显示，播放不中断；
+  // 回主页 render() 会重调本函数按当前状态重画。内容区底部留白由 styles-base.css
+  // body:has(#mini:not([hidden])) .view 跟随显隐，不留空洞也不遮内容。
+  $mini.hidden = !c || parseRoute().name !== '';
+  if (!c || $mini.hidden) return;
   const v = player.duration > 0 ? player.time / player.duration : store.fraction(c.id);
   const timeStr = player.duration > 0 ? `${clock(player.time)} / ${clock(player.duration)}` : '';
   const b = catalog.booksByKey.get(c.bookKey);
@@ -317,19 +320,6 @@ export function updateTimeUi(): void {
       }
     }
     document.getElementById('scrub')?.setAttribute('aria-valuenow', String(Math.round(v * 100)));
-  }
-  const heroCard = document.querySelector<HTMLElement>('.hero-resume[data-resume-id]');
-  if (heroCard && player.current && heroCard.dataset.resumeId === player.current.id && d > 0) {
-    const frac = Math.min(Math.max(player.time / d, 0), 1);
-    const hf = document.getElementById('hero-prog-fill');
-    if (hf) hf.style.width = `${(frac * 100).toFixed(1)}%`;
-    const hs = document.getElementById('hero-prog-status');
-    const p = store.progress(player.current.id);
-    if (hs) {
-      hs.textContent = p?.finished
-        ? '已听完 · 可随时重温'
-        : `已听 ${Math.floor(frac * 100)}% · 剩余 ${Math.max(1, Math.floor((d - player.time) / 60))} 分钟`;
-    }
   }
   const mp = document.querySelector<HTMLElement>('#mini-progress i');
   if (mp && d > 0) mp.style.width = `${Math.min(player.time / d, 1) * 100}%`;

@@ -244,34 +244,19 @@ export function pageHome(): string {
   $navbar.innerHTML = `<img class="wordmark" src="/app/wordmark-${dark ? 'cream' : 'ink'}.webp?v=${BUILD_HASH}" alt="听到" decoding="async" /><div class="nav-spacer"></div>${searchBtn}`;
 
   let html = `<p class="tagline">信道是从听道而来，听道是从神的话语而来 · 罗 10:17</p>`;
-  html += renderAdminStrip();
   html += entryPair(null);
 
   const verse = catalog.todayVerse();
   if (verse) {
     html += `<section class="verse"><p class="verse-label">每日一句</p><p class="verse-text">${esc(verse.text)}</p><p class="verse-ref">${esc(verse.ref)}</p></section>`;
   }
-  html += readingPlanFeed.section();
-
   // 优先取历史收听最新一条；即使首次冷启动目录仍在拉取，也能从本机快照 0ms 直出续播大卡！
   const histEntry = store.history.find(([id]) => catalog.lessonsById.has(id));
   const resumeLesson = histEntry ? catalog.lessonsById.get(histEntry[0])! : !catalog.ready ? store.loadLastSnapshot() : null;
 
-  if (resumeLesson) {
-    const p = store.progress(resumeLesson.id);
-    const curPlaying = player.isCurrent(resumeLesson) && player.isPlaying;
-    const livePos = player.isCurrent(resumeLesson) && player.duration > 0 ? player.time : p?.position || 0;
-    const liveDur = player.isCurrent(resumeLesson) && player.duration > 0 ? player.duration : p?.duration || 0;
-    const frac = liveDur > 0 ? Math.min(Math.max(livePos / liveDur, 0), 1) : 0;
-    const pct = Math.floor(frac * 100);
-    const remainMin = liveDur > 0 && !p?.finished ? Math.max(1, Math.floor((liveDur - livePos) / 60)) : null;
-    const statusText = p?.finished
-      ? '已听完 · 可随时重温'
-      : remainMin != null
-        ? `已听 ${pct}% · 剩余 ${remainMin} 分钟`
-        : `上次听到 ${clock(livePos)}`;
-    html += `<section class="hero hero-resume" data-resume-id="${esc(resumeLesson.id)}"><div class="hero-top"><span class="hero-pill">继续上次听道</span><span class="hero-book">${esc(resumeLesson.bookName)}</span></div><h2 class="hero-title">${esc(resumeLesson.title)}</h2><p class="hero-sub">${esc([`主讲：${resumeLesson.teacherName}`, resumeLesson.day].filter(Boolean).join(' · '))}</p><div class="hero-foot"><div class="hero-prog"><div class="hero-bar"><i id="hero-prog-fill" style="width:${(frac * 100).toFixed(1)}%"></i></div><span class="hero-stat" id="hero-prog-status">${esc(statusText)}</span></div><button class="hero-cta" type="button" data-action="${player.isCurrent(resumeLesson) ? 'toggle' : 'play'}" data-id="${resumeLesson.key}">${curPlaying ? `${ICON.pause} 暂停` : `${ICON.play} 续播`}</button></div></section>`;
-  } else if (catalog.ready) {
+  // 主页上方「当前播放/继续上次听道」大卡 2026-12-27 JOSHUA 要求整块去掉；
+  // 当前播放只剩主页底部播放条。resumeLesson 仍用于下面「从一卷书开始」的显隐判断。
+  if (!resumeLesson && catalog.ready) {
     const todayIso = new Date().toLocaleDateString('en-CA');
     const latest = catalog.latestLesson(todayIso);
     if (latest) {
@@ -279,7 +264,7 @@ export function pageHome(): string {
     }
   }
 
-  if (!catalog.ready) return html;
+  if (!catalog.ready) return html + renderAdminStrip();
 
   const active = activeSeriesList();
   if (active.length) {
@@ -303,6 +288,8 @@ export function pageHome(): string {
   }
 
   html += homeWeeklySection();
+  // 读经计划放本周导读下面（2026-12-27 JOSHUA）；条目无可播音频，点按跳 AskBible 对应章
+  html += readingPlanFeed.section();
   html += homeTopicsSection();
 
   html += renderActivitySection();
@@ -346,6 +333,8 @@ export function pageHome(): string {
     }
   }
 
+  // 管理员/访客数据板放首页最下面（2026-12-27 JOSHUA）
+  html += renderAdminStrip();
   return html;
 }
 
@@ -372,12 +361,13 @@ export const histLessonRow = ([l, p]: [LessonItem, { finished?: boolean; lastPla
   });
 };
 
-/** 第一层入口：按圣经 / 按主题，并排同等醒目；首页和书卷页共用。active 为当前所在（首页传 null）；showMore 时下面带一个次级「更多」 */
-export function entryPair(active: 'bible' | 'topic' | 'more' | null, showMore = false): string {
+/** 第一层入口：按圣经 / 按主题，并排同等醒目；首页和书卷页共用。active 为当前所在（首页传 null）。
+ * 原下面一整行「更多：讲员 · 专辑 · 主日 · 英文」2026-12-27 JOSHUA 要求去掉让书卷页更紧凑；
+ * 讲员/专辑/主日/英文入口在首页「更多」卡等处保留，'more' 层本身不删。 */
+export function entryPair(active: 'bible' | 'topic' | 'more' | null): string {
   const one = (v: 'bible' | 'topic', title: string, sub: string) =>
     `<button class="entry${active === v ? ' on' : ''}" type="button" data-action="browse" data-v="${v}" aria-pressed="${active === v}"><strong>${title}</strong><span>${sub}</span></button>`;
-  const more = showMore ? `<button class="text-btn entry-more${active === 'more' ? ' on' : ''}" type="button" data-action="browse" data-v="more">更多：讲员 · 专辑 · 主日 · 英文</button>` : '';
-  return `<div class="entry-pair" role="group" aria-label="找讲道的方式">${one('bible', '按圣经', '66 卷书，每章的讲道')}${one('topic', '按主题', '男人 · 女人 · 婚姻 · 苦难')}</div>${more}`;
+  return `<div class="entry-pair" role="group" aria-label="找讲道的方式">${one('bible', '按圣经', '66 卷书，每章的讲道')}${one('topic', '按主题', '男人 · 女人 · 婚姻 · 苦难')}</div>`;
 }
 
 /** 当前书卷页在哪一层：没存过就按已存的分类和讲员推（选过讲员 / 专辑 / 主日 / 英文的老用户落在「更多」） */
@@ -391,17 +381,17 @@ const BIBLE_CATS = ['旧约', '新约'];
 export function pageBooks(): string {
   navLarge('书卷', searchBtn);
   const mode = currentBrowse();
-  if (mode === 'topic') return entryPair('topic', true) + topicsBrowse();
+  if (mode === 'topic') return entryPair('topic') + topicsBrowse();
   if (mode === 'bible') {
     const cat = BIBLE_CATS.includes(ui.category) ? ui.category : '新约';
     // 共用圣经目录（按需加载，app.ts 重画后挂上）
-    return entryPair('bible', true) + seg(BIBLE_CATS.map((c) => [c, c]), cat, 'category', '旧约新约', ' style="margin-top:12px"') + `<div id="bible-catalog" data-category="${cat}" data-speaker=""></div>`;
+    return entryPair('bible') + seg(BIBLE_CATS.map((c) => [c, c]), cat, 'category', '旧约新约', ' style="margin-top:12px"') + `<div id="bible-catalog" data-category="${cat}" data-speaker=""></div>`;
   }
   const spkNames = catalog.speakers.map((s) => s.name);
   const canonUiSpeaker = ui.speaker ? canonicalSpeaker(ui.speaker) : '';
   const speaker = spkNames.includes(canonUiSpeaker) ? canonUiSpeaker : null;
 
-  let html = entryPair('more', true) + `<div class="chips" role="group" aria-label="讲员" style="margin-top:12px"><button class="chip ${speaker ? '' : 'on'}" type="button" data-action="speaker" data-v="">全部讲员</button>${catalog.speakers
+  let html = entryPair('more') + `<div class="chips" role="group" aria-label="讲员" style="margin-top:12px"><button class="chip ${speaker ? '' : 'on'}" type="button" data-action="speaker" data-v="">全部讲员</button>${catalog.speakers
     .map((s) => `<button class="chip ${speaker === s.name ? 'on' : ''}" type="button" data-action="speaker" data-v="${esc(s.name)}">${esc(s.fullName)}</button>`)
     .join('')}</div>`;
 
