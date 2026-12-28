@@ -299,7 +299,7 @@ export function pageHome(): string {
           return row({
             href: bookHref(book),
             title: `${book.name} · ${series.teacher}`,
-            caption: `已听完 ${done} / ${series.lessons.length} 课${nxt ? ` · 下一课 ${nxt.title}` : ''}`,
+            caption: `已听完 ${done}/${series.lessons.length} 课${nxt ? ` · 下一课 ${nxt.title}` : ''}`,
             lead: bookCover(book),
             trail: seriesProgress(done, series.lessons.length) + ICON.chev,
           });
