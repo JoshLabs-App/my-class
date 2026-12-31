@@ -260,6 +260,45 @@
       + '<div class="related-chips" data-lib-topics="' + esc(ids.join(',')) + '">' + inner + '</div></div>';
   }
 
+  /** 课程总览「相关讲道」：按包配置的主题 id 取主题库 index.json + 篇数接口 /api/library/topics（与主站同一数据源，篇数实时）；争议主题不露出（与 libTopicChips 同一口径） */
+  var relTopicData = null, relTopicLoading = false;
+  function fillRelatedSermons() {
+    if (!relTopicData) return;
+    var counts = relTopicData.counts || {};
+    var by = {};
+    relTopicData.topics.forEach(function (t) { by[t.id] = t; });
+    document.querySelectorAll('[data-related-sermons]').forEach(function (slot) {
+      var ids = slot.getAttribute('data-related-sermons').split(',');
+      var rows = ids.map(function (id) { return by[id]; }).filter(function (t) { return t && !t.contested; }).map(function (t) {
+        var n = counts[t.id] || 0;
+        return '<a class="related-sermon-row" href="/#/topic/' + esc(t.id) + '"><span class="rs-name">' + esc(t.zh) + '</span>'
+          + '<span class="rs-count">' + (n ? n + ' 篇讲道' : '看主题综述') + '</span>' + ICONS.chevRight + '</a>';
+      }).join('');
+      if (rows) { slot.innerHTML = rows; var sec = slot.closest('.related-sermons'); if (sec) sec.hidden = false; }
+    });
+  }
+  function loadRelatedSermons() {
+    if (relTopicData || relTopicLoading) { fillRelatedSermons(); return; }
+    relTopicLoading = true;
+    Promise.all([
+      fetch('https://td.askbible.me/library/topics/index.json').then(function (r) { return r.json(); }),
+      fetch('https://td.askbible.me/api/library/topics').then(function (r) { return r.ok ? r.json() : { topics: [] }; }).catch(function () { return { topics: [] }; })
+    ]).then(function (res) {
+      var counts = {};
+      (res[1].topics || []).forEach(function (t) { counts[t.id] = t.sermons; });
+      relTopicData = { topics: (res[0] && res[0].topics) || [], counts: counts };
+      fillRelatedSermons();
+    }).catch(function () {});
+  }
+  function renderRelatedSermons(ctx) {
+    var ids = (ctx.cfg && ctx.cfg.relatedTopics) || [];
+    if (!ids.length) return '';
+    loadRelatedSermons();
+    return '<section class="course-block course-block-surface related-sermons" hidden><div class="course-sec-head"><h3 class="course-sec-title">'
+      + ICONS.audio + '<span>相关讲道</span></h3><span class="course-sec-step">听到讲道库 · 点开主题看全部讲道</span></div>'
+      + '<div class="related-sermon-rows" data-related-sermons="' + esc(ids.join(',')) + '"></div></section>';
+  }
+
   function renderMethodologyLink() {
     return '<div class="overview-meth-row"><a class="overview-meth-link" href="/METHODOLOGY/"><span>了解这套专题课的编写方法论（索引库、防偏移机制与工作边界）</span>' + ICONS.chevRight + '</a></div>';
   }
@@ -294,7 +333,7 @@
       });
       html += '</div></section><details id="drawer-leader" class="c-drawer"' + (state.leaderMode ? ' open' : '') + '><summary><span class="c-drawer-title">' + ICONS.chat + '<span>' + esc(ui.guardrailSummary || '') + '</span></span>' + ICONS.chevDown + '</summary><div class="c-drawer-body"><ul class="flow-list">';
       (META.guardrails || []).forEach(function (g) { html += '<li><strong>' + esc(g.title) + '</strong>：' + esc(g.detail) + '</li>'; });
-      return html + '</ul></div></details>';
+      return html + '</ul></div></details>' + renderRelatedSermons(ctx);
     }
     html += '<section class="course-block course-block-hl"><div class="course-sec-head"><h3 class="course-sec-title">' + ICONS.compass + '<span>' + esc(ui.overviewHowTitle || '') + '</span></h3></div><p>' + esc(pos.overview) + '</p><ul class="flow-list">';
     (pos.pillars || []).forEach(function (s) { html += '<li>' + esc(s) + '</li>'; });
@@ -310,7 +349,7 @@
     (META.meetingFlow || []).forEach(function (f) { html += '<li><strong>' + esc(f.step) + '（' + esc(f.duration) + '）</strong>：' + esc(f.detail) + '</li>'; });
     html += '</ul><h4 class="action-label">' + esc(ui.safetyHeading || '团契守则') + '</h4><ul class="flow-list">';
     (META.safetyPrinciples || []).forEach(function (s) { html += '<li><strong>' + esc(s.title) + '</strong>：' + esc(s.detail) + '</li>'; });
-    return html + '</ul></div></details>';
+    return html + '</ul></div></details>' + renderRelatedSermons(ctx);
   }
 
   function renderScriptureSection(ctx, lesson, titleText) {
@@ -449,7 +488,7 @@
   window.CourseRenderers = {
     ICONS: ICONS, PLAY_ICON: PLAY_ICON, esc: esc,
     renderShellChrome: renderShellChrome, renderLessonPortraits: renderLessonPortraits,
-    renderOverview: renderOverview, renderLesson: renderLesson,
+    renderOverview: renderOverview, renderLesson: renderLesson, fillRelatedSermons: fillRelatedSermons,
     renderCatalog: renderCatalog, buildShareOutline: buildShareOutline
   };
 })();

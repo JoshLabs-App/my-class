@@ -117,6 +117,8 @@
 
 ### `MEN/app.js`
 - `const LESSON_TOPICS`
+- `const OVERVIEW_TOPICS`
+- `function loadTopicData`
 - `function renderLessonTopics`
 - `const THEME_KEY`
 - `const PALETTE_KEY`
@@ -142,8 +144,6 @@
 - `function applyTheme`
 - `function currentFontTier`
 - `function applyFontTier`
-- `function initPreferences`
-- `function lessonIndexFromUrl`
 
 ### `src/theology.ts`
 - `const INDEX_CACHE_KEY`

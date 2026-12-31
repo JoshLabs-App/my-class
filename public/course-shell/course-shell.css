@@ -499,3 +499,12 @@ body.has-player .td-app-bar {
     grid-template-columns: 1fr;
   }
 }
+
+/* 课程总览「相关讲道」区块（数据：主题库 index.json + /api/library/topics 篇数接口） */
+.related-sermons[hidden] { display: none; }
+.related-sermon-rows { display: flex; flex-direction: column; }
+.related-sermon-row { display: flex; align-items: center; gap: 10px; padding: 13px 2px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+.related-sermon-row:first-child { border-top: none; }
+.related-sermon-row .rs-name { font-weight: 600; }
+.related-sermon-row .rs-count { margin-left: auto; font-size: 0.85rem; opacity: 0.65; white-space: nowrap; }
+.related-sermon-row svg { width: 16px; height: 16px; opacity: 0.5; flex: none; }
