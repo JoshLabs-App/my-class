@@ -555,3 +555,12 @@ body.is-lesson-page .top-hero {
   .course-topbar { padding-top: max(47px, var(--tingdao-safe-top, 0px), env(safe-area-inset-top, 0px)); }
   html { scroll-padding-top: calc(64px + max(47px, var(--tingdao-safe-top, 0px), env(safe-area-inset-top, 0px))); }
 }
+
+/* 安卓修正（2026-12-30）：47px 地板只为 iOS 全屏 WKWebView 而设（env() 为 0、壳变量可能丢失）。安卓壳已由原生层按系统栏+挖孔 insets 给 WebView 容器预留顶部（MainActivity OnApplyWindowInsetsListener），页面视口本就在状态栏下方，再叠 47px 即双倍留白（用户截图实测顶栏上方多出约 47px）。-webkit-touch-callout 只有 WebKit 支持、Blink 不支持：非 WebKit 触屏设备恢复基础表达式——安卓壳不注入 --tingdao-safe-top、其 WebView env() 为 0，结果为 0，顶栏紧贴状态栏下方。 */
+@supports not (-webkit-touch-callout: none) {
+  @media (pointer: coarse) {
+    .men-topbar,
+    .course-topbar { padding-top: var(--tingdao-safe-top, env(safe-area-inset-top, 0px)); }
+    html { scroll-padding-top: calc(64px + var(--tingdao-safe-top, env(safe-area-inset-top, 0px))); }
+  }
+}
