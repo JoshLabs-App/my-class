@@ -78,8 +78,6 @@ export function lessonRow(l: LessonItem, index: number, badge: string | null = n
   else lead = `<div class="lead-num">${l.seriesFlat ? l.idx : index}</div>`;
   const parts: string[] = l.day ? [l.day] : [];
   if (l.seriesFlat) parts.unshift(spName(l.speakerName));
-  // 代讲课标注本课讲员（如约翰福音上10、下2 潘立群并入高路牧师系列）
-  else if (l.teacherName && l.teacherName !== l.seriesTeacher) parts.unshift(l.teacherName);
   if (now && frac > 0 && !finished) parts.push(`听到 ${Math.floor(frac * 100)}%`);
   else {
     if (l.fileUrl) parts.push(l.pdfLabel || '讲章');
@@ -493,7 +491,7 @@ export function pageExtra(): string {
     href,
     chapterCount,
   });
-  const portSub = (n: number, g: string) => `旧约到新约 ${n} 位圣经${g} · 人物特点、圣经解读与讲道直听`;
+  const portSub = (n: number, g: string) => `站内讲道编选 · 旧约到新约 ${n} 位圣经${g}人物主题讲道`;
   // 课外只留专题课程包（2026-12-28 三页分工）：神学主题库/主题精选路径/系统课程已迁神学页
   const mods = [...catalog.readingModules
     .filter((m) => m.id !== JOHN_MOD)
@@ -501,17 +499,24 @@ export function pageExtra(): string {
       m.id === 'women'
         ? [
             mk('women-portraits', '圣经女性人物志', portSub(18, '女性'), '人物', '/WOMEN-V2/', 18),
-            mk('women-life', '做神喜悦的女人、妻子与母亲', '姊妹生活小组 20 课 · 角色定位、夫妻亲密与养育儿女', '姊妹', '/WOMEN-V4/', 20),
+            mk('women-life', '做神喜悦的女人、妻子与母亲', '站内讲道编选 · 姊妹生活小组 20 课 · 角色定位、夫妻亲密与养育儿女', '姊妹', '/WOMEN-V4/', 20),
           ]
         : m.id === 'men'
           ? [
               m,
               mk('men-portraits', '圣经男性人物志', portSub(14, '男性'), '人物', '/MEN-PORTRAITS/', 14),
-              mk('men-life', '做合神心意的男人、丈夫与父亲', '弟兄生活小组 16 课 · 身份与隐秘战场、舍己丈夫与在场父亲', '弟兄', '/MEN-LIFE/', 16),
+              mk('men-life', '做合神心意的男人、丈夫与父亲', '站内讲道编选 · 弟兄生活小组 16 课 · 身份与隐秘战场、舍己丈夫与在场父亲', '弟兄', '/MEN-LIFE/', 16),
             ]
           : [m],
     )];
-  return mods.length ? renderReadingModulesCard(mods) : '<p class="empty">这一类暂时没有内容</p>';
+  if (!mods.length) return '<p class="empty">这一类暂时没有内容</p>';
+  // 两类分开呈现（用户 2026-12-31 指正）：真实课外书课程与站内讲道编选课不能混着摆
+  const bookMods = mods.filter((m) => m.id === 'strong-home' || m.id === 'men');
+  const compiledMods = mods.filter((m) => m.id !== 'strong-home' && m.id !== 'men');
+  return (
+    (bookMods.length ? sectionTitle('课外课程') + renderReadingModulesCard(bookMods) : '') +
+    (compiledMods.length ? sectionTitle('站内讲道编选') + renderReadingModulesCard(compiledMods) : '')
+  );
 }
 
 // ── Tab 4：我的（账号 + 收听统计 + 我的内容 + 设置 + 账号管理 + 关于 + 同系列推荐，D-360）──
