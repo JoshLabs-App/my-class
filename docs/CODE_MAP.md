@@ -72,12 +72,10 @@
 
 ## 3. >700 行源码符号导航（`rg -n` 直达，严禁整读）
 
-### `src/actions.ts`
-- `export function bindGlobalActions`
-
 ### `MEN/app.js`
 - `const LESSON_TOPICS`
 - `const LESSON_SERMONS`
+- `const HEAR_SHOW`
 - `function renderLessonSermon`
 - `function renderLessonTopics`
 - `const THEME_KEY`
@@ -103,7 +101,9 @@
 - `function currentThemePref`
 - `function applyTheme`
 - `function currentFontTier`
-- `function applyFontTier`
+
+### `src/actions.ts`
+- `export function bindGlobalActions`
 
 ### `workers/tingdao-sync/src/mcp-core.js`
 - `export const MCP_PROTOCOL_VERSION`

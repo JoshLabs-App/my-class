@@ -213,25 +213,47 @@
     return html + '</div>';
   }
 
-  /** 逐课「深入讲道」两层呈现：首选 1 篇（数据里 pick 标记，带推荐理由，直达主站讲道页）；其余候选弱化为「再多听」，最多 3 篇，本页播放 */
-  function renderDeepSermons(lesson, cfg) {
+  /** 逐课「听到更多」：紧凑小行（篇名 + 讲员小字），首批 5 篇点行本页播放，其余点「更多」原地展开。
+      数据 = 本课 audios（原首选排第一、不做特殊呈现）+ hear-more.js 的 CourseHearMoreList 补充候选（已去重） */
+  var HEAR_SHOW = 5;
+  function hearShort(a) {
+    if (a.short) return a.short;
+    var m = /\/(\d+\/\d+)$/.exec(String((a && a.url) || ''));
+    return m ? m[1] : '';
+  }
+  function hearSpeakerName(sp) {
+    var parts = String(sp || '').split('·').map(function (x) { return x.trim(); }).filter(Boolean);
+    for (var i = 0; i < parts.length; i++) { if (/麦克阿瑟|高路|派博|寇绍涵/.test(parts[i])) return parts[i]; }
+    return parts[0] || '';
+  }
+  function hearRowHtml(a) {
+    return '<div class="audio-card hear-row" role="button" tabindex="0" data-audio-short="' + esc(hearShort(a))
+      + '" data-audio-title="' + esc(a.title || '') + '" data-audio-speaker="' + esc(a.speaker || '')
+      + '" data-audio-url="' + esc(a.url || '') + '"><span class="hear-row-main"><span class="hear-row-title">'
+      + esc(a.title || '') + '</span><span class="hear-row-speaker">' + esc(hearSpeakerName(a.speaker))
+      + '</span></span><span class="audio-go hear-go">' + PLAY_ICON + '<span>收听</span></span></div>';
+  }
+  function renderHearMore(lesson, cfg) {
     var audios = lesson.audios || [];
     var pick = null, rest = [];
     audios.forEach(function (a) { if (a.pick && !pick) pick = a; else rest.push(a); });
-    if (!pick) return '';
-    var html = '<section class="course-block deep-sermons"><div class="course-sec-head"><h3 class="course-sec-title">'
-      + ICONS.audio + '<span>深入讲道</span></h3><span class="course-sec-step">与本课观点最贴合的一篇 · 先听这一篇</span></div>'
-      + '<a class="deep-pick" href="https://td.askbible.me/#/lesson/' + esc(pick.key || '') + '">'
-      + '<span class="deep-pick-badge">首选 · 先听这一篇</span>'
-      + '<span class="deep-pick-speaker">' + esc(pick.speaker || '') + '</span>'
-      + '<span class="deep-pick-title">《' + esc(pick.title || '') + '》</span>'
-      + (pick.ref ? '<span class="deep-pick-sub">' + esc(pick.ref) + '</span>' : '')
-      + (pick.why ? '<span class="deep-pick-why">' + esc(pick.why) + '</span>' : '')
-      + '<span class="deep-pick-go">去听这篇讲道 ' + ICONS.chevRight + '</span></a>';
-    rest = rest.slice(0, 3);
-    if (rest.length) {
-      html += '<div class="deep-more"><div class="deep-more-label">再多听（有余力再听）</div>'
-        + renderAudioCards(rest, cfg).replace('class="audio-grid"', 'class="audio-grid is-more"') + '</div>';
+    var list = (pick ? [pick] : []).concat(rest);
+    var seen = {};
+    list.forEach(function (a) { var sh = hearShort(a); if (sh) seen[sh] = 1; if (a.key) seen['k:' + a.key] = 1; });
+    ((window.CourseHearMoreList || {})[lesson.n] || []).forEach(function (a) {
+      var sh = hearShort(a);
+      if ((sh && seen[sh]) || (a.key && seen['k:' + a.key])) return;
+      if (sh) seen[sh] = 1;
+      list.push(a);
+    });
+    if (!list.length) return '';
+    var html = '<section class="course-block hear-more-sec"><div class="course-sec-head"><h3 class="course-sec-title">'
+      + ICONS.audio + '<span>听到更多</span></h3></div><div class="hear-list">'
+      + list.slice(0, HEAR_SHOW).map(hearRowHtml).join('') + '</div>';
+    if (list.length > HEAR_SHOW) {
+      html += '<div class="hear-rest" hidden>' + list.slice(HEAR_SHOW).map(hearRowHtml).join('') + '</div>'
+        + '<button class="hear-more-btn" type="button" data-hear-more><span data-hear-more-label>更多</span>'
+        + '<span class="hear-more-count">共 ' + list.length + ' 篇</span>' + ICONS.chevDown + '</button>';
     }
     return html + '</section>';
   }
@@ -380,7 +402,7 @@
         html += '</div>';
       });
       html += '</div></section>';
-      html += renderDeepSermons(lesson, cfg);
+      html += renderHearMore(lesson, cfg);
       html += renderLibraryExtra(lesson);
       return html + '<details id="drawer-leader" class="c-drawer"' + (state.leaderMode ? ' open' : '') + '><summary><span class="c-drawer-title">'
         + ICONS.compass + '<span>历史背景与小组带领提醒</span></span>' + ICONS.chevDown + '</summary><div class="c-drawer-body"><p>' + esc(lesson.leaderTip) + '</p></div></details>';
@@ -416,7 +438,7 @@
       + '<p class="observe-focus">散会前可按各自感动自由简短彼此代祷，不设固定套话。</p>';
 
     var lg = lesson.leaderGuide || {};
-    return html + '</section>' + renderDeepSermons(lesson, cfg) + renderLibraryExtra(lesson) + '<details id="drawer-leader" class="c-drawer"' + (state.leaderMode ? ' open' : '') + '><summary><span class="c-drawer-title">'
+    return html + '</section>' + renderHearMore(lesson, cfg) + renderLibraryExtra(lesson) + '<details id="drawer-leader" class="c-drawer"' + (state.leaderMode ? ' open' : '') + '><summary><span class="c-drawer-title">'
       + ICONS.compass + '<span>组长带组提醒与神学安全护栏</span></span>' + ICONS.chevDown + '</summary><div class="c-drawer-body"><p><strong>聚会怎么控场：</strong>' + esc(lg.tip) + '</p>'
       + '<div class="safety-box"><strong>' + esc(ui.guardrailLabel || '防伤害与真理底线：') + '</strong>' + esc(lg.guardrail) + '</div></div></details>';
   }

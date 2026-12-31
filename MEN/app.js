@@ -17,7 +17,7 @@ const LESSON_TOPICS = {
   19: ["husband", "marriage"], 20: ["husband", "marriage"], 21: ["discipleship", "humility-pride", "husband"],
   22: ["parenting", "family"], 23: ["parenting", "family"], 24: ["manhood", "work-calling", "discipleship"],
 };
-// 逐课「深入讲道」：首选 1 篇（key 为听到目录讲道 key，带推荐理由，直达主站讲道页）+ 再多听 1 篇（弱化呈现）
+// 逐课「听到更多」：LESSON_SERMONS 的 pick（排第一、不做特殊呈现）+ more + LESSON_HEAR_MORE 补充候选，紧凑小行呈现
 const LESSON_SERMONS = {
   1: { pick: { key: "1ynok5s", speaker: "高路牧师", title: "认识真实的男人", why: "全课先听这一篇：从圣经正面讲清真实的男人是什么样，是后面所有功课的地基。" }, more: [{ key: "129g7jh", speaker: "约翰·麦克阿瑟", title: "创造第六天（一）" }] },
   2: { pick: { key: "129g7jh", speaker: "约翰·麦克阿瑟", title: "创造第六天（一）", why: "直讲创 1:26–27 神的形象，男人的四个层面都从这里来。" }, more: [{ key: "1ynok5s", speaker: "高路牧师", title: "认识真实的男人" }] },
@@ -44,25 +44,31 @@ const LESSON_SERMONS = {
   23: { pick: { key: "1r53f1", speaker: "约翰·派博", title: "父亲们，照主的教训和警戒养育儿女", why: "站内没有专讲父女的讲道，这篇按弗 6:4 讲父亲养育儿女（包括女儿）的原则，最贴合。" }, more: [{ key: "1vjv3u3", speaker: "约翰·麦克阿瑟", title: "智慧父亲的必修功课" }] },
   24: { pick: { key: "ak9srw", speaker: "约翰·麦克阿瑟", title: "向着标杆直跑", why: "一生的旅程要有终点感，这篇按腓 3 讲向着标杆直跑。" }, more: [{ key: "vit2pz", speaker: "约翰·麦克阿瑟", title: "奔跑那摆在我们前头的路程" }] },
 };
+const HEAR_SHOW = 5;
 const sermonEl = document.getElementById("lesson-sermon");
 function renderLessonSermon(chapter) {
   if (!sermonEl) return;
   const data = chapter.type === "lesson" ? LESSON_SERMONS[chapter.n] : null;
   if (!data) { sermonEl.hidden = true; sermonEl.innerHTML = ""; return; }
-  const pk = data.pick;
-  let html = '<span class="lesson-topics-label">深入讲道 · 先听这一篇</span>'
-    + '<a class="deep-pick" href="https://td.askbible.me/#/lesson/' + pk.key + '">'
-    + '<span class="deep-pick-badge">首选 · 先听这一篇</span>'
-    + '<span class="deep-pick-speaker">' + pk.speaker + '</span>'
-    + '<span class="deep-pick-title">《' + pk.title + '》</span>'
-    + '<span class="deep-pick-why">' + pk.why + '</span>'
-    + '<span class="deep-pick-go">去听这篇讲道 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></span></a>';
-  if (data.more && data.more.length) {
-    html += '<div class="deep-more"><span class="deep-more-label">再多听（有余力再听）</span>'
-      + data.more.map((m) => '<a class="deep-more-row" href="https://td.askbible.me/#/lesson/' + m.key + '"><span>' + m.speaker + '《' + m.title + '》</span><span class="deep-more-go">收听 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></span></a>').join("") + '</div>';
+  const list = [data.pick, ...(data.more || []), ...((window.LESSON_HEAR_MORE || {})[chapter.n] || [])];
+  const row = (m) => '<a class="hear-row" href="https://td.askbible.me/#/lesson/' + m.key + '"><span class="hear-row-title">《' + m.title + '》</span><span class="hear-row-speaker">' + m.speaker + '</span></a>';
+  let html = '<span class="lesson-topics-label">听到更多</span><div class="hear-list">'
+    + list.slice(0, HEAR_SHOW).map(row).join("") + "</div>";
+  if (list.length > HEAR_SHOW) {
+    html += '<div class="hear-rest" hidden>' + list.slice(HEAR_SHOW).map(row).join("") + "</div>"
+      + '<button class="hear-more-btn" type="button" data-hear-more><span data-hear-more-label>更多</span><span class="hear-more-count">共 ' + list.length + ' 篇</span></button>';
   }
   sermonEl.innerHTML = html;
   sermonEl.hidden = false;
+  const btn = sermonEl.querySelector("[data-hear-more]");
+  if (btn) btn.addEventListener("click", () => {
+    const rest = sermonEl.querySelector(".hear-rest");
+    if (!rest) return;
+    const open = rest.hidden;
+    rest.hidden = !open;
+    btn.classList.toggle("is-open", open);
+    btn.querySelector("[data-hear-more-label]").textContent = open ? "收起" : "更多";
+  });
 }
 let topicIndex = null;
 function renderLessonTopics(chapter) {

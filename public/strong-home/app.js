@@ -532,7 +532,7 @@ function closeCatalog() {
   catalogModal.setAttribute("aria-hidden", "true");
 }
 
-// 逐章「深入讲道」：首选 1 篇（key 为听到目录讲道 key，带推荐理由）+ 再多听 1 篇（弱化呈现）
+// 逐章「听到更多」：CHAPTER_SERMONS 的 pick（排第一、不做特殊呈现）+ more + CHAPTER_HEAR_MORE 补充候选，紧凑小行呈现
 const CHAPTER_SERMONS = {
   1: { pick: { key: "5fpqtw", speaker: "约翰·麦克阿瑟", title: "整全家庭：神的计划与世俗计划（一）", why: "建立坚固的家先回到神的设计：这篇按弗 5 章讲神对家庭的计划与世俗计划的分别。" }, more: [{ key: "1xs42th", speaker: "约翰·麦克阿瑟", title: "维持家庭合一的秘诀" }] },
   2: { pick: { key: "qy3dm", speaker: "约翰·麦克阿瑟", title: "感恩的典范", why: "表达赞赏从感恩的心开始，这篇讲感恩如何成为家里的日常。" }, more: [{ key: "pvw8a4", speaker: "高路牧师", title: "夫妻之道" }] },
@@ -543,22 +543,30 @@ const CHAPTER_SERMONS = {
   7: { pick: { key: "1fyedy", speaker: "约翰·麦克阿瑟", title: "患难中的安慰", why: "危机临到时先得安慰，这篇按林后 1 章讲神在患难中的安慰。" }, more: [{ key: "z1qf2v", speaker: "约翰·派博", title: "我们在患难中欢喜夸耀" }] },
   8: { pick: { key: "1yrdtc9", speaker: "约翰·麦克阿瑟", title: "整全家庭：神的计划与世俗计划（二）", why: "本章是全书的综合，这篇讲圣灵充满下家庭各元素的建造。" }, more: [{ key: "1864k1z", speaker: "约翰·麦克阿瑟", title: "神对妻子的计划（一）" }] },
 };
+// 「听到更多」补充候选（按目录同系列 + 主题生成，key 均经 catalog-zh.json 核对）
+const CHAPTER_HEAR_MORE = {
+  1: [{ key: "1yrdtc9", speaker: "约翰·麦克阿瑟", title: "整全家庭：神的计划与世俗计划(二)" }, { key: "odm5h0", speaker: "约翰·麦克阿瑟", title: "祷告的计划（一）：愿你的旨意行在地上（6:10节）" }, { key: "levwf2", speaker: "约翰·派博", title: "神在历史中的计划：祂怜悯的荣耀" }, { key: "1864k1z", speaker: "约翰·麦克阿瑟", title: "神对妻子的计划(一)" }, { key: "1tw7f7q", speaker: "约翰·麦克阿瑟", title: "祷告的计划（二）（6:10节）" }, { key: "1879cln", speaker: "约翰·派博", title: "新年的恳求：要计划！" }, { key: "q8h6sf", speaker: "约翰·麦克阿瑟", title: "神对妻子的计划(二)" }],
+  2: [{ key: "1pd6hye", speaker: "约翰·麦克阿瑟", title: "耶稣教导的祷告典范" }, { key: "r66bzf", speaker: "约翰·派博", title: "感恩节晚餐该请谁来？" }, { key: "1oseelo", speaker: "高路牧师", title: "上帝设立的正确夫妻关系" }, { key: "lbxlfy", speaker: "约翰·麦克阿瑟", title: "被圣灵充满（四）：圣灵充满的感恩" }, { key: "1lgq6g2", speaker: "约翰·麦克阿瑟", title: "亚伯拉罕：旧约中得救信心的典范（一）" }, { key: "1052jnj", speaker: "约翰·派博", title: "恩典、感恩与神的荣耀" }, { key: "1mb5cku", speaker: "高路牧师", title: "感恩的心与信心" }],
+  3: [{ key: "1btuznu", speaker: "约翰·麦克阿瑟", title: "新人的言语(二)" }, { key: "rh7ue3", speaker: "约翰·麦克阿瑟", title: "空洞的言语（7:21-23节）" }, { key: "ttuaid", speaker: "约翰·派博", title: "火焰般的舌头与神的丰盛" }, { key: "3rx9pf", speaker: "高路牧师", title: "作制伏舌頭的完全人" }, { key: "16qhee5", speaker: "约翰·麦克阿瑟", title: "新人的言语(一)" }, { key: "1ix4pem", speaker: "约翰·麦克阿瑟", title: "空洞言语与虚空心灵的致命欺骗" }, { key: "1xhlpu6", speaker: "约翰·麦克阿瑟", title: "对付思想和言语的罪" }],
+  4: [{ key: "5fpqtw", speaker: "约翰·麦克阿瑟", title: "整全家庭：神的计划与世俗计划(一)" }, { key: "12acyut", speaker: "约翰·麦克阿瑟", title: "得胜属灵争战的秘诀" }, { key: "6fk1oi", speaker: "约翰·派博", title: "以基督为大的知足秘诀：通往甘付代价之爱的道路" }, { key: "17b4wfc", speaker: "约翰·麦克阿瑟", title: "知足的秘诀(一)" }, { key: "u0zpw8", speaker: "约翰·麦克阿瑟", title: "瓦器与事奉神的秘诀" }, { key: "9xj1mj", speaker: "约翰·麦克阿瑟", title: "知足的秘诀(二)" }, { key: "1yrbshh", speaker: "约翰·麦克阿瑟", title: "坚忍的秘诀" }],
+  5: [{ key: "1jb22ci", speaker: "约翰·麦克阿瑟", title: "神给父母的榜样(二)" }, { key: "1jlt30q", speaker: "约翰·麦克阿瑟", title: "儿女要听从父母" }, { key: "1j4isam", speaker: "约翰·麦克阿瑟", title: "为人父母者，不要激怒儿女" }, { key: "13b8ucr", speaker: "约翰·麦克阿瑟", title: "属灵领导的父母形象（一）" }, { key: "1p6471z", speaker: "约翰·麦克阿瑟", title: "属灵领导力的父母形象（二）" }],
+  6: [{ key: "och99v", speaker: "约翰·麦克阿瑟", title: "神给父母的榜样(一)" }, { key: "e1c89c", speaker: "约翰·派博", title: "为知名的信心榜样感谢神" }, { key: "14l33m7", speaker: "约翰·麦克阿瑟", title: "亚伯拉罕：旧约中得救信心的榜样（三）" }, { key: "qt3zai", speaker: "高路牧师", title: "母亲对孩子的祝福 创世记25:19-26节" }, { key: "lqrs0s", speaker: "约翰·麦克阿瑟", title: "神给儿女的榜样(二)" }, { key: "198evcg", speaker: "约翰·派博", title: "尊崇圣经中母亲的呼召" }, { key: "9jo8vi", speaker: "约翰·麦克阿瑟", title: "从错误的榜样中学习" }],
+  7: [{ key: "13vk1kc", speaker: "约翰·派博", title: "崇高的宣告、最后的命令、慈爱的安慰" }, { key: "1b8wnpn", speaker: "约翰·麦克阿瑟", title: "动荡苦难中的世界" }, { key: "1wk8mh2", speaker: "高路牧师", title: "患难中的力量 帖撒罗尼迦前书3:6-10节" }, { key: "6i7km2", speaker: "寇绍涵", title: "[31] 苦难(上)-1" }, { key: "1x57ohl", speaker: "约翰·麦克阿瑟", title: "从苦难到得胜，第一部分" }, { key: "1330vla", speaker: "约翰·派博", title: "预备接受基督：盼望以色列的安慰" }, { key: "7x554c", speaker: "约翰·麦克阿瑟", title: "患难与得胜的桌边谈话（一）" }],
+  8: [{ key: "5fpqtw", speaker: "约翰·麦克阿瑟", title: "整全家庭：神的计划与世俗计划(一)" }, { key: "ap9eol", speaker: "约翰·麦克阿瑟", title: "丈夫要爱你们的妻子" }, { key: "qt6rv3", speaker: "约翰·派博", title: "像基督那样去爱的丈夫，与顺服他们的妻子" }, { key: "q8h6sf", speaker: "约翰·麦克阿瑟", title: "神对妻子的计划(二)" }, { key: "odm5h0", speaker: "约翰·麦克阿瑟", title: "祷告的计划（一）：愿你的旨意行在地上（6:10节）" }, { key: "levwf2", speaker: "约翰·派博", title: "神在历史中的计划：祂怜悯的荣耀" }, { key: "6f8jgh", speaker: "约翰·麦克阿瑟", title: "神给丈夫的榜样(一)" }],
+};
+const HEAR_SHOW = 5;
 function renderChapterSermon(chapter) {
   const data = chapter.type === "lesson" ? CHAPTER_SERMONS[chapter.n] : null;
   if (!data) return "";
-  const pk = data.pick;
-  let html = '<section class="deep-sermons"><h3 class="deep-sermons-title">深入讲道 · 先听这一篇</h3>'
-    + '<a class="deep-pick" href="https://td.askbible.me/#/lesson/' + pk.key + '">'
-    + '<span class="deep-pick-badge">首选 · 先听这一篇</span>'
-    + '<span class="deep-pick-speaker">' + pk.speaker + '</span>'
-    + '<span class="deep-pick-title">《' + pk.title + '》</span>'
-    + '<span class="deep-pick-why">' + pk.why + '</span>'
-    + '<span class="deep-pick-go">去听这篇讲道 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></span></a>';
-  if (data.more && data.more.length) {
-    html += '<div class="deep-more"><span class="deep-more-label">再多听（有余力再听）</span>'
-      + data.more.map((m) => '<a class="deep-more-row" href="https://td.askbible.me/#/lesson/' + m.key + '"><span>' + m.speaker + '《' + m.title + '》</span><span>收听 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></span></a>').join("") + '</div>';
+  const list = [data.pick, ...(data.more || []), ...((CHAPTER_HEAR_MORE || {})[chapter.n] || [])];
+  const row = (m) => '<a class="hear-row" href="https://td.askbible.me/#/lesson/' + m.key + '"><span class="hear-row-title">《' + m.title + '》</span><span class="hear-row-speaker">' + m.speaker + '</span></a>';
+  let html = '<section class="hear-more-sec"><h3 class="hear-more-title">听到更多</h3><div class="hear-list">'
+    + list.slice(0, HEAR_SHOW).map(row).join("") + "</div>";
+  if (list.length > HEAR_SHOW) {
+    html += '<div class="hear-rest" hidden>' + list.slice(HEAR_SHOW).map(row).join("") + "</div>"
+      + '<button class="hear-more-btn" type="button" data-hear-more><span data-hear-more-label>更多</span><span class="hear-more-count">共 ' + list.length + ' 篇</span></button>';
   }
-  return html + '</section>';
+  return html + "</section>";
 }
 
 function render({ animate = false } = {}) {
@@ -571,6 +579,18 @@ function render({ animate = false } = {}) {
   progressTextEl.textContent = `${currentIndex + 1} / ${chapters.length}`;
   progressFillEl.style.width = `${(currentIndex + 1) / chapters.length * 100}%`;
   bodyEl.innerHTML = getChapterMarkup(chapter) + renderChapterSermon(chapter);
+  bodyEl.querySelectorAll("[data-hear-more]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sec = btn.closest(".hear-more-sec");
+      const rest = sec && sec.querySelector(".hear-rest");
+      if (!rest) return;
+      const open = rest.hidden;
+      rest.hidden = !open;
+      btn.classList.toggle("is-open", open);
+      const lab = btn.querySelector("[data-hear-more-label]");
+      if (lab) lab.textContent = open ? "收起" : "更多";
+    });
+  });
   bodyEl.querySelectorAll("[data-jump]").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();

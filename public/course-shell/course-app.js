@@ -430,6 +430,20 @@
         return;
       }
 
+      var hearBtn = ev.target.closest('[data-hear-more]');
+      if (hearBtn) {
+        var hSec = hearBtn.closest('.hear-more-sec');
+        var hRest = hSec && hSec.querySelector('.hear-rest');
+        if (hRest) {
+          var hOpen = hRest.hidden;
+          hRest.hidden = !hOpen;
+          hearBtn.classList.toggle('is-open', hOpen);
+          var hLab = hearBtn.querySelector('[data-hear-more-label]');
+          if (hLab) hLab.textContent = hOpen ? '收起' : '更多';
+        }
+        return;
+      }
+
       var allToggle = ev.target.closest('#scripture-all-toggle');
       if (allToggle) {
         state.scripturesOpen = !state.scripturesOpen;

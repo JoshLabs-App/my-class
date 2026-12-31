@@ -425,16 +425,13 @@ html, body {
 }
 .lesson-topic-chip:hover { border-color: var(--accent); }
 
-/* 逐课「深入讲道」两层呈现：首选突出，再多听弱化 */
+/* 逐课「听到更多」：紧凑小行，首批 5 篇，其余点「更多」展开 */
 .lesson-sermon { margin: 18px 0 4px; }
 .lesson-sermon[hidden] { display: none; }
-.lesson-sermon .deep-pick { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border-radius: var(--radius-md); border: 1.5px solid var(--accent); background: var(--paper); color: var(--text); text-decoration: none; }
-.lesson-sermon .deep-pick-badge { align-self: flex-start; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: var(--paper); margin-bottom: 5px; }
-.lesson-sermon .deep-pick-speaker { font-size: 0.84rem; opacity: 0.7; }
-.lesson-sermon .deep-pick-title { font-size: 1.08rem; font-weight: 700; line-height: 1.35; }
-.lesson-sermon .deep-pick-why { margin-top: 5px; font-size: 0.9rem; line-height: 1.55; opacity: 0.88; }
-.lesson-sermon .deep-pick-go { margin-top: 8px; font-weight: 700; font-size: 0.9rem; color: var(--accent); }
-.lesson-sermon .deep-more { margin-top: 10px; }
-.lesson-sermon .deep-more-label { display: block; font-size: 0.8rem; opacity: 0.55; margin-bottom: 4px; }
-.lesson-sermon .deep-more-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 2px; border-top: 1px solid var(--line-strong); color: var(--text); text-decoration: none; font-size: 0.9rem; opacity: 0.85; }
-.lesson-sermon .deep-more-go { opacity: 0.6; white-space: nowrap; }
+
+.lesson-sermon .hear-list { border-top: 1px solid var(--line-strong); }
+.lesson-sermon .hear-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--line-strong); color: var(--text); text-decoration: none; }
+.lesson-sermon .hear-row-title { font-size: 0.92rem; }
+.lesson-sermon .hear-row-speaker { font-size: 0.78rem; opacity: 0.55; white-space: nowrap; }
+.lesson-sermon .hear-more-btn { margin-top: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--text); font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+.lesson-sermon .hear-more-count { font-weight: 400; opacity: 0.6; font-size: 0.8rem; }
