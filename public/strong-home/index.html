@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="" />
+  <script>
+    (function () {
+      function rd(k) {
+        try { return JSON.parse(localStorage.getItem(k) || 'null') || localStorage.getItem(k); } catch (e) { return null; }
+      }
+      var m = rd('tingdao-theme-v1');
+      var p = rd('tingdao-palette-v1');
+      if (p !== 'rose') p = 'parchment';
+      var d = m === 'dark' || (m !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var root = document.documentElement;
+      root.setAttribute('data-theme', d ? 'dark' : 'light');
+      if (p === 'parchment') root.removeAttribute('data-palette');
+      else root.setAttribute('data-palette', p);
+      window.addEventListener('DOMContentLoaded', function () {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        var bg = getComputedStyle(root).getPropertyValue('--cream').trim();
+        if (meta && bg) meta.content = bg;
+      });
+    })();
+  </script>
+  <meta name="description" content="家庭读本 8 章：赞赏、沟通、共处、委身、信仰与处理危机。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="听到" />
+  <meta property="og:title" content="建立坚固的家" />
+  <meta property="og:description" content="家庭读本 8 章：赞赏、沟通、共处、委身、信仰与处理危机。" />
+  <meta property="og:url" content="https://td.askbible.me/strong-home/" />
+  <meta property="og:image" content="https://td.askbible.me/strong-home/assets/share-cover.png" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="600" />
+  <meta itemprop="image" content="https://td.askbible.me/strong-home/assets/share-cover.png" />
+  <title>建立坚固的家 - 网页阅读版</title>
+  <base href="/strong-home/" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles-content.css?v=4" />
+  <link rel="stylesheet" href="styles-tables-dock.css?v=4" />
+  <link rel="stylesheet" href="styles-modal-dark.css?v=4" />
+  <link rel="stylesheet" href="/tokens.css?v=4" />
+  <link rel="stylesheet" href="/dock-pill.css?v=3" />
+</head>
+<body>
+  <img src="https://td.askbible.me/strong-home/assets/share-cover.png" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-hidden="true" />
+  <div class="bg-blur blur-one"></div>
+  <div class="bg-blur blur-two"></div>
+  <div class="bg-blur blur-three"></div>
+
+  <main class="app-shell">
+    <a class="back-to-app" href="/#/extra" style="display:inline-flex;align-items:center;gap:4px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>返回课外</span></a>
+    <header class="top-hero">
+      <div class="pill">家庭关系与信仰生活 · 中文网页版</div>
+      <h1 id="site-title">建立坚固的家</h1>
+    </header>
+
+    <section class="reader" aria-label="课程阅读器">
+      <div class="reader-top">
+        <div>
+          <div id="page-badge" class="page-badge">第 1 课</div>
+          <h2 id="chapter-title" class="chapter-title">正在加载</h2>
+        </div>
+        <div id="progress-text" class="progress-text">1 / 24</div>
+      </div>
+
+      <div class="progress-rail" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <article id="card" class="lesson-card">
+        <p id="chapter-meta" class="chapter-meta"></p>
+        <div id="lesson-body" class="lesson-body"></div>
+        <p class="course-copyright">版权声明：相关内容版权归原作者及原权利方所有。本站仅供内部学习交流，不作商业传播。如需删除或下架，欢迎与我们联系。</p>
+        <p class="back-to-resources"><a href="/#/extra" style="display:inline-flex;align-items:center;gap:4px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>回到课外</span></a></p>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="bottom-dock" aria-label="课程操作栏">
+    <div class="controls">
+      <button id="prev-btn" class="control-btn secondary" type="button" aria-label="上一页" title="上一页">
+        <svg class="control-icon page-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14.5 5.5 8 12l6.5 6.5" />
+        </svg>
+        <span class="sr-only">上一页</span>
+      </button>
+      <button id="font-dec-btn" class="control-btn font-btn" type="button" aria-label="减小正文" title="减小正文">
+        <svg class="control-icon font-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.5 17.5 9 6.5h1.2l4.5 11M6.3 13.5h6.2M16.8 12.2h4.2" />
+        </svg>
+        <span class="sr-only">减小正文</span>
+      </button>
+      <button id="catalog-btn" class="control-btn tertiary" type="button" aria-label="打开目录" title="目录">
+        <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 6.5h11M9 12h11M9 17.5h11" /><circle cx="4.5" cy="6.5" r="1" fill="currentColor" /><circle cx="4.5" cy="12" r="1" fill="currentColor" /><circle cx="4.5" cy="17.5" r="1" fill="currentColor" />
+        </svg>
+        <span class="sr-only">目录</span>
+      </button>
+      <button id="share-btn" class="control-btn tertiary" type="button" aria-label="复制本页网址" title="复制本页网址">
+        <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3.5v11M8 7.5l4-4 4 4M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13" />
+        </svg>
+        <span class="sr-only">复制网址</span>
+      </button>
+      <button id="font-inc-btn" class="control-btn font-btn" type="button" aria-label="放大正文" title="放大正文">
+        <svg class="control-icon font-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.8 17.5 8.3 6.5h1.2L14 17.5M5.6 13.5h6.2M18.8 9.8v5.2M16.2 12.4h5.2" />
+        </svg>
+        <span class="sr-only">放大正文</span>
+      </button>
+      <button id="next-btn" class="control-btn primary" type="button" aria-label="下一页" title="下一页">
+        <svg class="control-icon page-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9.5 5.5 16 12l-6.5 6.5" />
+        </svg>
+        <span class="sr-only">下一页</span>
+      </button>
+    </div>
+  </footer>
+
+  <div id="catalog-modal" class="catalog-modal hidden" aria-hidden="true">
+    <div class="catalog-backdrop" id="catalog-backdrop"></div>
+    <div class="catalog-sheet" role="dialog" aria-modal="true" aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <div>
+          <h3 id="catalog-title">课程目录</h3>
+          <p>点一下就直接跳到那一课。</p>
+        </div>
+        <button id="catalog-close" class="close-btn" type="button">关闭</button>
+      </div>
+      <div id="catalog-list" class="catalog-list"></div>
+    </div>
+  </div>
+
+  <script src="course-data.js"></script>
+  <script src="lessons-special-1.js"></script>
+  <script src="lessons-special-2.js"></script>
+  <script src="lessons-special-3.js"></script>
+  <script src="pdf-text.js"></script>
+  <script src="app.js"></script>
+  <script src="/app-bar.js?v=3" data-bottom="76px" defer></script>
+</body>
+</html>

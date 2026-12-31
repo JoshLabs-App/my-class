@@ -500,11 +500,17 @@ body.has-player .td-app-bar {
   }
 }
 
-/* 课程总览「相关讲道」区块（数据：主题库 index.json + /api/library/topics 篇数接口） */
-.related-sermons[hidden] { display: none; }
-.related-sermon-rows { display: flex; flex-direction: column; }
-.related-sermon-row { display: flex; align-items: center; gap: 10px; padding: 13px 2px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
-.related-sermon-row:first-child { border-top: none; }
-.related-sermon-row .rs-name { font-weight: 600; }
-.related-sermon-row .rs-count { margin-left: auto; font-size: 0.85rem; opacity: 0.65; white-space: nowrap; }
-.related-sermon-row svg { width: 16px; height: 16px; opacity: 0.5; flex: none; }
+/* 逐课「深入讲道」两层呈现：首选突出（带推荐理由、直达主站讲道页），再多听弱化 */
+.deep-pick { display: flex; flex-direction: column; gap: 3px; padding: 16px; border-radius: 14px; border: 1.5px solid var(--hl-bar); background: var(--hl-bg); color: inherit; text-decoration: none; }
+.deep-pick-badge { align-self: flex-start; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; padding: 2px 9px; border-radius: 999px; background: var(--cta-bg); color: var(--cta-fg); margin-bottom: 5px; }
+.deep-pick-speaker { font-size: 0.85rem; opacity: 0.7; }
+.deep-pick-title { font-size: 1.12rem; font-weight: 700; line-height: 1.35; }
+.deep-pick-sub { font-size: 0.85rem; opacity: 0.65; }
+.deep-pick-why { margin-top: 6px; font-size: 0.92rem; line-height: 1.55; }
+.deep-pick-go { margin-top: 9px; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 0.92rem; }
+.deep-pick-go svg { width: 15px; height: 15px; }
+.deep-more { margin-top: 14px; }
+.deep-more-label { font-size: 0.82rem; opacity: 0.55; margin-bottom: 6px; }
+.audio-grid.is-more { opacity: 0.82; }
+.audio-grid.is-more .audio-card { padding: 9px 12px; }
+.audio-grid.is-more .audio-title { font-size: 0.92rem; }

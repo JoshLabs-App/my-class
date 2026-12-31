@@ -213,6 +213,29 @@
     return html + '</div>';
   }
 
+  /** 逐课「深入讲道」两层呈现：首选 1 篇（数据里 pick 标记，带推荐理由，直达主站讲道页）；其余候选弱化为「再多听」，最多 3 篇，本页播放 */
+  function renderDeepSermons(lesson, cfg) {
+    var audios = lesson.audios || [];
+    var pick = null, rest = [];
+    audios.forEach(function (a) { if (a.pick && !pick) pick = a; else rest.push(a); });
+    if (!pick) return '';
+    var html = '<section class="course-block deep-sermons"><div class="course-sec-head"><h3 class="course-sec-title">'
+      + ICONS.audio + '<span>深入讲道</span></h3><span class="course-sec-step">与本课观点最贴合的一篇 · 先听这一篇</span></div>'
+      + '<a class="deep-pick" href="https://td.askbible.me/#/lesson/' + esc(pick.key || '') + '">'
+      + '<span class="deep-pick-badge">首选 · 先听这一篇</span>'
+      + '<span class="deep-pick-speaker">' + esc(pick.speaker || '') + '</span>'
+      + '<span class="deep-pick-title">《' + esc(pick.title || '') + '》</span>'
+      + (pick.ref ? '<span class="deep-pick-sub">' + esc(pick.ref) + '</span>' : '')
+      + (pick.why ? '<span class="deep-pick-why">' + esc(pick.why) + '</span>' : '')
+      + '<span class="deep-pick-go">去听这篇讲道 ' + ICONS.chevRight + '</span></a>';
+    rest = rest.slice(0, 3);
+    if (rest.length) {
+      html += '<div class="deep-more"><div class="deep-more-label">再多听（有余力再听）</div>'
+        + renderAudioCards(rest, cfg).replace('class="audio-grid"', 'class="audio-grid is-more"') + '</div>';
+    }
+    return html + '</section>';
+  }
+
   /** 资源库延伸阅读：每课补充的讲道摘要 + 原文链接（数据由 scripts/library/course_resources.py 生成 library-extra.js；没有就不显示） */
   function renderLibraryExtra(lesson) {
     var X = window.CourseLibraryExtra, list = X && X.lessons && X.lessons[lesson.n];
@@ -260,45 +283,6 @@
       + '<div class="related-chips" data-lib-topics="' + esc(ids.join(',')) + '">' + inner + '</div></div>';
   }
 
-  /** 课程总览「相关讲道」：按包配置的主题 id 取主题库 index.json + 篇数接口 /api/library/topics（与主站同一数据源，篇数实时）；争议主题不露出（与 libTopicChips 同一口径） */
-  var relTopicData = null, relTopicLoading = false;
-  function fillRelatedSermons() {
-    if (!relTopicData) return;
-    var counts = relTopicData.counts || {};
-    var by = {};
-    relTopicData.topics.forEach(function (t) { by[t.id] = t; });
-    document.querySelectorAll('[data-related-sermons]').forEach(function (slot) {
-      var ids = slot.getAttribute('data-related-sermons').split(',');
-      var rows = ids.map(function (id) { return by[id]; }).filter(function (t) { return t && !t.contested; }).map(function (t) {
-        var n = counts[t.id] || 0;
-        return '<a class="related-sermon-row" href="/#/topic/' + esc(t.id) + '"><span class="rs-name">' + esc(t.zh) + '</span>'
-          + '<span class="rs-count">' + (n ? n + ' 篇讲道' : '看主题综述') + '</span>' + ICONS.chevRight + '</a>';
-      }).join('');
-      if (rows) { slot.innerHTML = rows; var sec = slot.closest('.related-sermons'); if (sec) sec.hidden = false; }
-    });
-  }
-  function loadRelatedSermons() {
-    if (relTopicData || relTopicLoading) { fillRelatedSermons(); return; }
-    relTopicLoading = true;
-    Promise.all([
-      fetch('https://td.askbible.me/library/topics/index.json').then(function (r) { return r.json(); }),
-      fetch('https://td.askbible.me/api/library/topics').then(function (r) { return r.ok ? r.json() : { topics: [] }; }).catch(function () { return { topics: [] }; })
-    ]).then(function (res) {
-      var counts = {};
-      (res[1].topics || []).forEach(function (t) { counts[t.id] = t.sermons; });
-      relTopicData = { topics: (res[0] && res[0].topics) || [], counts: counts };
-      fillRelatedSermons();
-    }).catch(function () {});
-  }
-  function renderRelatedSermons(ctx) {
-    var ids = (ctx.cfg && ctx.cfg.relatedTopics) || [];
-    if (!ids.length) return '';
-    loadRelatedSermons();
-    return '<section class="course-block course-block-surface related-sermons" hidden><div class="course-sec-head"><h3 class="course-sec-title">'
-      + ICONS.audio + '<span>相关讲道</span></h3><span class="course-sec-step">听到讲道库 · 点开主题看全部讲道</span></div>'
-      + '<div class="related-sermon-rows" data-related-sermons="' + esc(ids.join(',')) + '"></div></section>';
-  }
-
   function renderMethodologyLink() {
     return '<div class="overview-meth-row"><a class="overview-meth-link" href="/METHODOLOGY/"><span>了解这套专题课的编写方法论（索引库、防偏移机制与工作边界）</span>' + ICONS.chevRight + '</a></div>';
   }
@@ -333,7 +317,7 @@
       });
       html += '</div></section><details id="drawer-leader" class="c-drawer"' + (state.leaderMode ? ' open' : '') + '><summary><span class="c-drawer-title">' + ICONS.chat + '<span>' + esc(ui.guardrailSummary || '') + '</span></span>' + ICONS.chevDown + '</summary><div class="c-drawer-body"><ul class="flow-list">';
       (META.guardrails || []).forEach(function (g) { html += '<li><strong>' + esc(g.title) + '</strong>：' + esc(g.detail) + '</li>'; });
-      return html + '</ul></div></details>' + renderRelatedSermons(ctx);
+      return html + '</ul></div></details>';
     }
     html += '<section class="course-block course-block-hl"><div class="course-sec-head"><h3 class="course-sec-title">' + ICONS.compass + '<span>' + esc(ui.overviewHowTitle || '') + '</span></h3></div><p>' + esc(pos.overview) + '</p><ul class="flow-list">';
     (pos.pillars || []).forEach(function (s) { html += '<li>' + esc(s) + '</li>'; });
@@ -349,7 +333,7 @@
     (META.meetingFlow || []).forEach(function (f) { html += '<li><strong>' + esc(f.step) + '（' + esc(f.duration) + '）</strong>：' + esc(f.detail) + '</li>'; });
     html += '</ul><h4 class="action-label">' + esc(ui.safetyHeading || '团契守则') + '</h4><ul class="flow-list">';
     (META.safetyPrinciples || []).forEach(function (s) { html += '<li><strong>' + esc(s.title) + '</strong>：' + esc(s.detail) + '</li>'; });
-    return html + '</ul></div></details>' + renderRelatedSermons(ctx);
+    return html + '</ul></div></details>';
   }
 
   function renderScriptureSection(ctx, lesson, titleText) {
@@ -396,10 +380,7 @@
         html += '</div>';
       });
       html += '</div></section>';
-      if (Array.isArray(lesson.audios) && lesson.audios.length) {
-        html += '<section class="course-block course-block-hl"><div class="course-sec-head"><h3 class="course-sec-title">' + ICONS.audio
-          + '<span>相关讲道选听</span></h3><span class="course-sec-step">点一下直接本页播放</span></div>' + renderAudioCards(lesson.audios, cfg) + '</section>';
-      }
+      html += renderDeepSermons(lesson, cfg);
       html += renderLibraryExtra(lesson);
       return html + '<details id="drawer-leader" class="c-drawer"' + (state.leaderMode ? ' open' : '') + '><summary><span class="c-drawer-title">'
         + ICONS.compass + '<span>历史背景与小组带领提醒</span></span>' + ICONS.chevDown + '</summary><div class="c-drawer-body"><p>' + esc(lesson.leaderTip) + '</p></div></details>';
@@ -433,11 +414,9 @@
       + '<span>05 · 本周 1 件小实验与延伸收听</span></h3><span class="course-sec-step">' + esc(ui.experimentStep || '10 分钟 · 温和落地') + '</span></div>'
       + '<div class="action-row"><div class="action-label">' + esc(ui.experimentLabel || '本周小实验（选一件能落地的试一周）') + '</div><p>' + esc(exp.action) + '</p></div>'
       + '<p class="observe-focus">散会前可按各自感动自由简短彼此代祷，不设固定套话。</p>';
-    if (Array.isArray(lesson.audios) && lesson.audios.length) {
-      html += '<div class="audio-section"><div class="action-label">' + esc(ui.audioHint || '延伸收听建议（点一下直接本页播放）') + '</div>' + renderAudioCards(lesson.audios, cfg) + '</div>';
-    }
+
     var lg = lesson.leaderGuide || {};
-    return html + '</section>' + renderLibraryExtra(lesson) + '<details id="drawer-leader" class="c-drawer"' + (state.leaderMode ? ' open' : '') + '><summary><span class="c-drawer-title">'
+    return html + '</section>' + renderDeepSermons(lesson, cfg) + renderLibraryExtra(lesson) + '<details id="drawer-leader" class="c-drawer"' + (state.leaderMode ? ' open' : '') + '><summary><span class="c-drawer-title">'
       + ICONS.compass + '<span>组长带组提醒与神学安全护栏</span></span>' + ICONS.chevDown + '</summary><div class="c-drawer-body"><p><strong>聚会怎么控场：</strong>' + esc(lg.tip) + '</p>'
       + '<div class="safety-box"><strong>' + esc(ui.guardrailLabel || '防伤害与真理底线：') + '</strong>' + esc(lg.guardrail) + '</div></div></details>';
   }
@@ -488,7 +467,7 @@
   window.CourseRenderers = {
     ICONS: ICONS, PLAY_ICON: PLAY_ICON, esc: esc,
     renderShellChrome: renderShellChrome, renderLessonPortraits: renderLessonPortraits,
-    renderOverview: renderOverview, renderLesson: renderLesson, fillRelatedSermons: fillRelatedSermons,
+    renderOverview: renderOverview, renderLesson: renderLesson,
     renderCatalog: renderCatalog, buildShareOutline: buildShareOutline
   };
 })();

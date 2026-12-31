@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="" />
+  <script>
+    (function () {
+      function rd(k) {
+        try {
+          var v = localStorage.getItem(k);
+          if (!v) return null;
+          try { return JSON.parse(v); } catch (e) { return v; }
+        } catch (err) { return null; }
+      }
+      var m = rd('tingdao-theme-v1');
+      var cp = rd('men-portraits-palette-v1');
+      var p = (cp === 'parchment' || cp === 'rose') ? cp : 'parchment';
+      var d = m === 'dark' || (m !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var root = document.documentElement;
+      root.setAttribute('data-theme', d ? 'dark' : 'light');
+      if (p === 'parchment') root.removeAttribute('data-palette');
+      else root.setAttribute('data-palette', p);
+    })();
+  </script>
+  <title>圣经男性人物志 — 从旧约到新约 14 位圣经男性查经</title>
+  <base href="/MEN-PORTRAITS/" />
+  <meta name="description" content="圣经男性人物志：从旧约亚当、挪亚、亚伯拉罕、约瑟、摩西、大卫、但以理到新约施洗约翰、彼得、巴拿巴、保罗、提摩太等 14 位独立人物查经，真实呈现圣经人物的蒙恩、跌倒与悔改，附站内讲道本页直听。" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/course-shell/course-base.css" />
+  <link rel="stylesheet" href="/course-shell/course-shell.css" />
+  <link rel="stylesheet" href="/dock-pill.css" />
+</head>
+<body>
+  <div id="course-root"></div>
+  <script>
+    window.CourseShellConfig = {
+      mode: 'portraits',
+      defaultPalette: 'parchment',
+      metaKey: 'MenPortraitsMeta',
+      lessonsKey: 'MenPortraitsLessons',
+      total: 14,
+      keys: {
+        theme: 'tingdao-theme-v1',
+        palette: 'men-portraits-palette-v1',
+        globalFont: 'tingdao-font-size-v1',
+        font: 'men-portraits-font-v1',
+        leader: 'men-portraits-leader-v1',
+        done: 'men-portraits-done-v1',
+        notes: 'men-portraits-notes-v1',
+        audioPos: 'men-portraits-audio-pos-v1',
+        audioRate: 'men-portraits-audio-rate-v1'
+      },
+      ui: {
+        pronoun: '他',
+        topbarTitle: '圣经男性人物志',
+        heroPill: '旧约到新约 · 14 位圣经男性',
+        heroTitle: '圣经男性人物志',
+        heroSub: '看清每位圣经男性的特点、跌倒与悔改，以及神在他们身上的拯救作为',
+        overviewBadge: '人物志总览',
+        overviewTime: '两卷 · 14 位圣经男性',
+        overviewIndexTitle: '从旧约到新约 · 14 位圣经男性索引',
+        overviewIndexStep: '每人独立一课 · 点人物直达',
+        guardrailSummary: '读圣经人物的 3 条阅读守则（正视人性、不以成败论人、归荣耀给神）',
+        leaderLabel: '展开全部提示',
+        leaderHintOpen: '组长带组与背景提示 · 关闭可精简为个人查经界面',
+        leaderHintClosed: '已收起带组提示 · 保留纯净人物查经卡',
+        step2Note: '以经文为根据 · 点讲道可本页直听',
+        qStep: '适合个人默想或弟兄分享',
+        noteAriaLabel: '本课查经笔记',
+        noteTitle: '本课个人反思与读经笔记',
+        notePlaceholder: '记下这位圣经男性哪一点最照见你、经文带给你的警戒与安慰…',
+        copyright: '说明：经文采用简体和合本，以圣经真理为唯一根据；讲道音频来自听道站内馆藏，供查经与日常延伸收听。',
+        prevLabel: '上一位',
+        nextLabel: '下一位',
+        catalogBtnLabel: '人物目录',
+        catalogCols: 6,
+        catalogTitle: '圣经男性人物志 · 14 课目录',
+        catalogOverviewBtn: '人物志总览 · 旧约 8 位与新约 6 位男性',
+        catalogProgressPrefix: '点人物直达 · 已读',
+        progressPrefix: '已读',
+        finishPrefix: '查经进度 · 已读',
+        doneBadge: '已读',
+        doneToggleText: '已读完本课',
+        undoneToggleText: '标记已读',
+        enterLessonOne: '进入第 1 课 · 亚当',
+        backOverview: '回到 14 位人物总览',
+        shareTitle: '分享与查经讲义',
+        shareSubtitle: '复制本课链接、纯文本人物讲义，或打印导出 PDF。',
+        shareOutlineBtnText: '复制人物讲义',
+        shareOutlineStatus: '已复制本课人物讲义到剪贴板',
+        shareTagline: '从旧约到新约 14 位圣经男性查经'
+      }
+    };
+  </script>
+  <script src="/app-bar.js" data-bottom="76px" defer></script>
+  <script src="data-meta.js" defer></script>
+  <script src="data-ot.js" defer></script>
+  <script src="data-nt.js" defer></script>
+  <script src="library-extra.js" defer></script>
+  <script src="/course-shell/course-renderers.js" defer></script>
+  <script src="/course-shell/course-player.js" defer></script>
+  <script src="/course-shell/course-app.js" defer></script>
+</body>
+</html>

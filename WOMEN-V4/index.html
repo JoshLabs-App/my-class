@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="" />
+  <script>
+    (function () {
+      function rd(k) {
+        try {
+          var v = localStorage.getItem(k);
+          if (!v) return null;
+          try { return JSON.parse(v); } catch (e) { return v; }
+        } catch (err) { return null; }
+      }
+      var m = rd('tingdao-theme-v1');
+      var cp = rd('women-v4-palette-v2');
+      var p = (cp === 'parchment' || cp === 'rose') ? cp : 'rose';
+      var d = m === 'dark' || (m !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var root = document.documentElement;
+      root.setAttribute('data-theme', d ? 'dark' : 'light');
+      if (p === 'parchment') root.removeAttribute('data-palette');
+      else root.setAttribute('data-palette', p);
+    })();
+  </script>
+  <title>做神喜悦的女人、妻子与母亲 — 姊妹生活小组 20 课</title>
+  <base href="/WOMEN-V4/" />
+  <meta name="description" content="一年双周一聚 20 课姐妹生活小组：以圣经真理为根据，聚焦做女人角色定位、与丈夫互动和亲密关系、养育儿女三大核心话题，课末附相关解经讲道选听。" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/course-shell/course-base.css" />
+  <link rel="stylesheet" href="/course-shell/course-shell.css" />
+  <link rel="stylesheet" href="/dock-pill.css" />
+</head>
+<body>
+  <div id="course-root"></div>
+  <script>
+    window.CourseShellConfig = {
+      mode: 'life',
+      defaultPalette: 'rose',
+      metaKey: 'WomenV4Meta',
+      lessonsKey: 'WomenV4Lessons',
+      total: 20,
+      keys: {
+        theme: 'tingdao-theme-v1',
+        palette: 'women-v4-palette-v2',
+        globalFont: 'tingdao-font-size-v1',
+        font: 'women-v4-font-size-v1',
+        leader: 'women-v4-leader-v1',
+        done: 'women-v4-done-v1',
+        notes: 'women-v4-notes-v1',
+        ice: 'women-v4-ice-v1',
+        audioPos: 'women-v4-audio-pos-v1',
+        audioRate: 'women-v4-audio-rate-v1'
+      },
+      ui: {
+        topbarTitle: '做神喜悦的女人、妻子与母亲',
+        heroPill: '姊妹生活小组 · 20 课（一年双周）',
+        heroTitle: '做神喜悦的女人、妻子与母亲',
+        heroSub: '角色定位 · 夫妻亲密 · 养育儿女 · 回到圣经聊透真实生活',
+        overviewBadge: '课程总览',
+        overviewTime: '3 大模块 · 20 课一年双周小组',
+        overviewHowTitle: '这门课程怎么陪你聊透生活？',
+        overviewIndexTitle: '三大生活模块 · 20 课全部直达',
+        overviewIndexStep: '双周一聚 · 节日留白满一年',
+        guardrailSummary: '每次 75 分钟客厅带组 5 步法与 4 条保护守则',
+        meetingFlowHeading: '75 分钟客厅聊天节拍',
+        safetyHeading: '姐妹团契 4 条安心守则',
+        leaderLabel: '组长带组提示',
+        leaderHintOpen: '已默认展开组长引导与安全护栏 · 关闭可精简界面',
+        leaderHintClosed: '已收起组长提示 · 保留纯净客厅聊天卡',
+        mythTag: '平时容易卡在',
+        qTitle: '3 道客厅生活讨论题',
+        qStep: '35 分钟 · 照着聊不用念答案',
+        inclusiveLabel: '同桌包容切口（单身 / 无子 / 不同年龄也能聊）：',
+        experimentStep: '10 分钟 · 温和落地',
+        experimentLabel: '本周小实验（选一件能落地的试一周）',
+        audioHint: '延伸收听建议（点一下直接本页播放 · 可边做家务边听）',
+        guardrailLabel: '防伤害与真理底线：',
+        noteAriaLabel: '本课小组笔记',
+        noteTitle: '本课个人反思与代祷记事',
+        notePlaceholder: '记下今天被哪句经文安慰、这周要试的小行动，或想请小组代祷的事项…',
+        copyright: '说明：经文采用简体和合本，以圣经真理为唯一根据；课后推荐讲道音频来自听道站内馆藏，供姊妹通勤与做家务时延伸收听。',
+        prevLabel: '上一课',
+        nextLabel: '下一课',
+        catalogBtnLabel: '课程目录',
+        catalogCols: 5,
+        catalogTitle: '姊妹生活小组 · 20 课目录',
+        catalogOverviewBtn: '课程总览 · 20 课三大模块与带组方法',
+        catalogProgressPrefix: '点课号直达 · 已聊完',
+        progressPrefix: '已同行',
+        finishPrefix: '同行进度 · 已聊完',
+        doneBadge: '已聊完',
+        doneToggleText: '已标记聊完',
+        undoneToggleText: '标记已聊完',
+        enterLessonOne: '进入第 1 课 · 开启一年双周生活小组',
+        backOverview: '回到 20 课全景总览',
+        shareTitle: '分享与小组讲义',
+        shareSubtitle: '复制本课链接、微信群纯文本提纲，或打印导出 PDF。',
+        shareOutlineBtnText: '复制讨论提纲',
+        shareOutlineStatus: '已复制本课讨论讲义到剪贴板',
+        shareTagline: '一年双周 20 课生活小组'
+      }
+    };
+  </script>
+  <script src="/app-bar.js" data-bottom="76px" defer></script>
+  <script src="data-meta.js" defer></script>
+  <script src="data-m1.js" defer></script>
+  <script src="data-m2.js" defer></script>
+  <script src="data-m3.js" defer></script>
+  <script src="library-extra.js" defer></script>
+  <script src="/course-shell/course-renderers.js" defer></script>
+  <script src="/course-shell/course-player.js" defer></script>
+  <script src="/course-shell/course-app.js" defer></script>
+</body>
+</html>

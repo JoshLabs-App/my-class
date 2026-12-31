@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="" />
+  <script>
+    (function () {
+      function rd(k) {
+        try { return JSON.parse(localStorage.getItem(k) || 'null') || localStorage.getItem(k); } catch (e) { return null; }
+      }
+      var m = rd('tingdao-theme-v1');
+      var gp = rd('tingdao-palette-v1');
+      var cp = rd('men-palette-v1');
+      var p = (cp === 'parchment' || cp === 'rose')
+        ? cp
+        : (gp === 'rose' ? 'rose' : 'parchment');
+      var d = m === 'dark' || (m !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var root = document.documentElement;
+      root.setAttribute('data-theme', d ? 'dark' : 'light');
+      if (p === 'parchment') root.removeAttribute('data-palette');
+      else root.setAttribute('data-palette', p);
+      window.addEventListener('DOMContentLoaded', function () {
+        var meta = document.querySelector('meta[name="theme-color"]');
+        var bg = getComputedStyle(root).getPropertyValue('--cream').trim();
+        if (meta && bg) meta.content = bg;
+      });
+    })();
+  </script>
+  <title>做一个真正男人的深度思考 - 移动翻页版</title>
+  <base href="/MEN/" />
+  <meta name="description" content="做一个真正男人的深度思考：男人的身份、父亲的伤、婚姻与人生阶段，24 课移动翻页阅读。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="听到" />
+  <meta property="og:title" content="做一个真正男人的深度思考" />
+  <meta property="og:description" content="男人的身份、父亲的伤、婚姻与人生阶段，24 课移动翻页阅读。" />
+  <meta property="og:url" content="https://td.askbible.me/MEN/" />
+  <meta property="og:image" content="https://td.askbible.me/MEN/assets/share-cover.png" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="600" />
+  <meta itemprop="image" content="https://td.askbible.me/MEN/assets/share-cover.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=v2" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-video-cards.css" />
+  <link rel="stylesheet" href="styles-concepts.css" />
+  <link rel="stylesheet" href="styles-models.css" />
+  <link rel="stylesheet" href="styles-desktop-dock.css" />
+  <link rel="stylesheet" href="styles-compact.css" />
+  <link rel="stylesheet" href="styles-share.css?v=3" />
+  <link rel="stylesheet" href="/tokens.css?v=5" />
+  <link rel="stylesheet" href="/course-shell/course-base.css?v=1" />
+  <link rel="stylesheet" href="styles-unified.css?v=19" />
+  <link rel="stylesheet" href="styles-unified-extra.css?v=20" />
+  <link rel="stylesheet" href="/dock-pill.css?v=3" />
+</head>
+<body>
+  <img src="https://td.askbible.me/MEN/assets/share-cover.png" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-hidden="true" />
+  <div class="bg-blur blur-one"></div>
+  <div class="bg-blur blur-two"></div>
+  <div class="bg-blur blur-three"></div>
+
+  <header class="men-topbar" aria-label="顶部导航">
+    <div class="men-topbar-inner">
+      <a class="topbar-back" href="/#/extra">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+        <span>课外</span>
+      </a>
+      <div id="topbar-title" class="topbar-title">真正男人的探索</div>
+      <button id="top-share-btn" class="topbar-share" type="button" aria-label="分享本课" title="分享链接、二维码图片或 PDF">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M8 7.5l4-4 4 4M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13" /></svg>
+        <span>分享</span>
+      </button>
+    </div>
+    <div class="read-progress-track" aria-hidden="true">
+      <div id="read-progress-bar" class="read-progress-bar"></div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <a class="back-to-app" href="/#/extra" style="display:inline-flex;align-items:center;gap:4px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>返回课外</span></a>
+    <header class="top-hero">
+      <div class="pill">Men's Fraternity Classic · 课外专题</div>
+      <h1 id="site-title">做一个真正男人的深度思考</h1>
+    </header>
+
+    <section class="reader" aria-label="课程阅读器">
+      <div class="reader-top">
+        <div class="lesson-head">
+          <div class="lesson-eyebrow-row">
+            <span id="page-badge" class="page-badge">第 1 课</span>
+            <span id="read-time" class="read-time">约 4 分钟</span>
+          </div>
+          <h2 id="chapter-title" class="chapter-title">正在加载</h2>
+        </div>
+        <div class="reader-top-right">
+          <div id="progress-text" class="progress-text">1 / 24</div>
+        </div>
+      </div>
+
+      <article id="card" class="lesson-card">
+        <div id="video-slot" class="video-slot is-collapsed" hidden></div>
+        <div id="video-pin-bar" class="video-pin-bar" hidden>
+          <button id="video-pin-btn" class="video-pin-btn" type="button">置顶边看边读</button>
+          <button id="video-collapse-btn" class="video-pin-btn" type="button">收起视频</button>
+        </div>
+        <nav id="lesson-toc" class="lesson-toc" aria-label="本课小节导航" hidden></nav>
+        <p id="chapter-meta" class="chapter-meta"></p>
+        <div id="lesson-body" class="lesson-body"></div>
+        <div id="lesson-sermon" class="lesson-sermon" hidden></div>
+        <div id="lesson-topics" class="lesson-topics" hidden></div>
+
+        <section id="study-note-card" class="study-note-card" aria-label="本课学习笔记">
+          <div class="study-note-head">
+            <div>
+              <h3 class="study-note-title">本课笔记</h3>
+              <p id="study-note-status" class="study-note-status">仅保存在本机，导出 PDF 时自动附带</p>
+            </div>
+            <button id="study-note-copy" class="study-note-copy" type="button">复制心得</button>
+          </div>
+          <textarea
+            id="study-note-input"
+            class="study-note-input"
+            rows="3"
+            placeholder="写下这课触动你的亮光、祷告，或本周要迈出的具体一步…"
+          ></textarea>
+        </section>
+
+        <section id="lesson-finish-card" class="lesson-finish-card" aria-label="学习进度">
+          <div class="finish-progress-row">
+            <span id="finish-progress-text" class="finish-progress-text">学习进度 · 已学完 0 / 24 课</span>
+            <button id="finish-toggle-btn" class="finish-toggle-btn" type="button">标记已学完</button>
+          </div>
+          <div class="finish-bar-track" aria-hidden="true">
+            <div id="finish-bar-fill" class="finish-bar-fill"></div>
+          </div>
+          <button id="finish-next-btn" class="finish-next-btn" type="button">完成本课，进入下一课</button>
+        </section>
+
+        <p class="course-copyright">版权声明：相关内容版权归原作者及原权利方所有。本站仅供内部学习交流，不作商业传播。如需删除或下架，欢迎与我们联系。</p>
+        <div id="print-footer" class="print-footer">
+          <div id="print-footer-meta" class="print-footer-meta"></div>
+          <img id="print-footer-qr" class="print-footer-qr" alt="课程二维码" />
+        </div>
+        <p class="back-to-resources"><a href="/#/extra" style="display:inline-flex;align-items:center;gap:4px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>回到课外</span></a></p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="bottom-dock" aria-label="课程操作栏">
+    <div class="controls">
+      <button id="prev-btn" class="control-btn secondary" type="button" aria-label="上一课" title="上一课">
+        <svg class="control-icon page-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14.5 5.5 8 12l6.5 6.5" />
+        </svg>
+        <span class="dock-label">上一课</span>
+      </button>
+      <button id="catalog-btn" class="control-btn tertiary" type="button" aria-label="课程目录" title="课程目录">
+        <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 6.5h11M9 12h11M9 17.5h11" /><circle cx="4.5" cy="6.5" r="1" fill="currentColor" /><circle cx="4.5" cy="12" r="1" fill="currentColor" /><circle cx="4.5" cy="17.5" r="1" fill="currentColor" />
+        </svg>
+        <span id="dock-catalog-label" class="dock-label">目录 1/25</span>
+      </button>
+      <button id="appearance-btn" class="control-btn tertiary" type="button" aria-expanded="false" aria-controls="appearance-popover" aria-label="字号与外观" title="字号与外观">
+        <svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.5 19 6 10l3.5 9M3.8 16h4.4M10.5 19 15.5 5l5 14M12.4 14h6.2" />
+        </svg>
+        <span class="dock-label">字号·外观</span>
+      </button>
+      <button id="next-btn" class="control-btn primary" type="button" aria-label="下一课" title="下一课">
+        <svg class="control-icon page-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9.5 5.5 16 12l-6.5 6.5" />
+        </svg>
+        <span class="dock-label">下一课</span>
+      </button>
+    </div>
+
+    <div id="appearance-popover" class="appearance-popover" role="region" aria-label="字号与外观快捷菜单" hidden>
+      <div class="appearance-pop-row appearance-row-4" role="group" aria-label="正文字号">
+        <button class="appearance-btn font-tier-sm" type="button" data-font-tier="sm">小</button>
+        <button class="appearance-btn font-tier-md" type="button" data-font-tier="md">标准</button>
+        <button class="appearance-btn font-tier-lg" type="button" data-font-tier="lg">大</button>
+        <button class="appearance-btn font-tier-xl" type="button" data-font-tier="xl">特大</button>
+      </div>
+      <div class="appearance-pop-divider" aria-hidden="true"></div>
+      <div class="appearance-pop-row" role="group" aria-label="主题模式">
+        <button class="appearance-btn" type="button" data-theme-choice="system">跟随系统</button>
+        <button class="appearance-btn" type="button" data-theme-choice="light">浅色</button>
+        <button class="appearance-btn" type="button" data-theme-choice="dark">深色</button>
+      </div>
+      <div class="appearance-pop-divider" aria-hidden="true"></div>
+      <div class="appearance-pop-row appearance-row-2" role="group" aria-label="主题配色">
+        <button class="appearance-btn palette-btn" type="button" data-palette-choice="parchment"><span class="palette-swatch" aria-hidden="true"></span>暖纸</button>
+        <button class="appearance-btn palette-btn" type="button" data-palette-choice="rose"><span class="palette-swatch" aria-hidden="true"></span>樱粉</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="catalog-modal" class="catalog-modal hidden" aria-hidden="true">
+    <div class="catalog-backdrop" id="catalog-backdrop"></div>
+    <div class="catalog-sheet" role="dialog" aria-modal="true" aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <div>
+          <h3 id="catalog-title">选课目录</h3>
+          <p id="catalog-progress">点课号直达 · 已学完 0 / 24 课</p>
+        </div>
+        <button id="catalog-close" class="close-btn" type="button">关闭</button>
+      </div>
+      <div id="catalog-grid" class="catalog-num-grid" aria-label="按课号快选"></div>
+      <div id="catalog-list" class="catalog-list"></div>
+    </div>
+  </div>
+
+  <div id="share-modal" class="catalog-modal hidden" aria-hidden="true">
+    <div class="catalog-backdrop" id="share-backdrop"></div>
+    <div class="catalog-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title">
+      <div class="catalog-head">
+        <div>
+          <h3 id="share-title">分享本课</h3>
+          <p>复制短地址、保存二维码海报，或导出讲义 PDF。</p>
+        </div>
+        <button id="share-close" class="close-btn" type="button">关闭</button>
+      </div>
+      <div class="share-body">
+        <div class="share-preview-box">
+          <img id="share-preview-img" class="share-preview-img" alt="课程二维码分享图预览" />
+          <p class="share-preview-tip">手机可长按图片直接保存或转发</p>
+        </div>
+        <div class="share-url-row">
+          <span id="share-url-text" class="share-url-text"></span>
+        </div>
+        <div class="share-actions">
+          <button id="share-copy-btn" class="share-act-btn primary" type="button">复制短地址</button>
+          <button id="share-save-img-btn" class="share-act-btn" type="button">保存分享图</button>
+          <button id="share-pdf-btn" class="share-act-btn" type="button">导出 PDF</button>
+        </div>
+        <p id="share-status" class="share-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app-bar.js?v=3" data-bottom="76px" defer></script>
+  <script src="course-data.js"></script>
+  <script src="video-config.js"></script>
+  <script src="video-player.js?v=3"></script>
+  <script src="reader-ui.js"></script>
+  <script src="share-sheet.js?v=2"></script>
+  <script src="lessons-00-05.js"></script>
+  <script src="lessons-06-09.js"></script>
+  <script src="lessons-10-14.js"></script>
+  <script src="lessons-15-19.js"></script>
+  <script src="lessons-20-24.js"></script>
+  <script src="app.js?v=13"></script>
+</body>
+</html>

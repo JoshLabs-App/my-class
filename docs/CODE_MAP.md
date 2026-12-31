@@ -75,6 +75,36 @@
 ### `src/actions.ts`
 - `export function bindGlobalActions`
 
+### `MEN/app.js`
+- `const LESSON_TOPICS`
+- `const LESSON_SERMONS`
+- `function renderLessonSermon`
+- `function renderLessonTopics`
+- `const THEME_KEY`
+- `const PALETTE_KEY`
+- `const COURSE_PALETTE_KEY`
+- `const COURSE_DEFAULT_PALETTE`
+- `const VALID_PALETTES`
+- `const FONT_KEY`
+- `const STUDY_KEY`
+- `const DONE_LESSONS_KEY`
+- `const LAST_LESSON_KEY`
+- `const CHECKED_Q_KEY`
+- `const NOTES_KEY`
+- `const FONT_SCALES`
+- `function readJson`
+- `function writeJson`
+- `function readPrefString`
+- `function lessonChaptersCount`
+- `function basePalette`
+- `function currentPalette`
+- `function syncThemeMetaColor`
+- `function applyPalette`
+- `function currentThemePref`
+- `function applyTheme`
+- `function currentFontTier`
+- `function applyFontTier`
+
 ### `workers/tingdao-sync/src/mcp-core.js`
 - `export const MCP_PROTOCOL_VERSION`
 - `export const MCP_SERVER_INFO`
@@ -114,36 +144,6 @@
 - `export function fullLessonTitle`
 - `export function lessonArtwork`
 - `export class AudioEngine`
-
-### `MEN/app.js`
-- `const LESSON_TOPICS`
-- `const OVERVIEW_TOPICS`
-- `function loadTopicData`
-- `function renderLessonTopics`
-- `const THEME_KEY`
-- `const PALETTE_KEY`
-- `const COURSE_PALETTE_KEY`
-- `const COURSE_DEFAULT_PALETTE`
-- `const VALID_PALETTES`
-- `const FONT_KEY`
-- `const STUDY_KEY`
-- `const DONE_LESSONS_KEY`
-- `const LAST_LESSON_KEY`
-- `const CHECKED_Q_KEY`
-- `const NOTES_KEY`
-- `const FONT_SCALES`
-- `function readJson`
-- `function writeJson`
-- `function readPrefString`
-- `function lessonChaptersCount`
-- `function basePalette`
-- `function currentPalette`
-- `function syncThemeMetaColor`
-- `function applyPalette`
-- `function currentThemePref`
-- `function applyTheme`
-- `function currentFontTier`
-- `function applyFontTier`
 
 ### `src/theology.ts`
 - `const INDEX_CACHE_KEY`
@@ -198,9 +198,6 @@
 - `fun ChapterGrid`
 - `fun LessonRow`
 
-### `WOMEN-V2/data-ot.js`
-- （静态文稿或常量表，按需分段读取）
-
 ### `src/app.ts`
 - `function loadDetailMod`
 - `function loadTheologyMod`
@@ -214,6 +211,9 @@
 - `function resolveDeepRoute`
 - `function applyDeepLinkParams`
 - `function boot`
+
+### `WOMEN-V2/data-ot.js`
+- （静态文稿或常量表，按需分段读取）
 
 ---
 

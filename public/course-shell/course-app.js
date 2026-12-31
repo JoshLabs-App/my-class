@@ -294,7 +294,6 @@
       if (portraitsEl) { portraitsEl.innerHTML = ''; portraitsEl.hidden = true; }
       $('study-note-card').hidden = true;
       $('lesson-body').innerHTML = R.renderOverview(buildCtx());
-      if (R.fillRelatedSermons) R.fillRelatedSermons();
       return;
     }
     var lesson = getLessonByNum(target);

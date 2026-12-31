@@ -1,0 +1,440 @@
+/* 图示卡片统一主站暖纸质感与等比字号 */
+.relationship-diagram,
+.needs-diagram {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.relationship-arrow,
+.needs-cycle-arrow {
+  stroke: var(--muted) !important;
+}
+
+.relationship-arrow-honor,
+.needs-cycle-arrow-top {
+  stroke: var(--hl-bar) !important;
+}
+
+.relationship-arrow-submit,
+.needs-cycle-arrow-bottom {
+  stroke: var(--done) !important;
+}
+
+.relationship-arrows marker path,
+.needs-cycle-arrows marker path {
+  fill: var(--muted) !important;
+}
+
+.needs-flow-row::before {
+  background: var(--muted) !important;
+}
+
+.needs-flow-to-husband .needs-flow-row::after {
+  border-left-color: var(--muted) !important;
+}
+
+.needs-flow-to-wife .needs-flow-row::after {
+  border-right-color: var(--muted) !important;
+}
+
+.relationship-label,
+.needs-flow-row,
+.needs-flow-row span {
+  background: var(--soft) !important;
+  color: var(--brown) !important;
+  font-size: 0.9rem !important;
+  box-shadow: none !important;
+}
+
+.relationship-node {
+  background: var(--hero-bg) !important;
+  color: var(--hero-fg) !important;
+  border: 1px solid var(--hero-border) !important;
+  font-size: 0.95rem !important;
+  box-shadow: 0 6px 16px var(--shadow-soft) !important;
+}
+
+[data-theme='dark'] .diagram-image-frame {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 6px;
+}
+
+[data-theme='dark'] .diagram-image {
+  filter: invert(0.9) hue-rotate(180deg) saturate(0.88) brightness(0.95);
+  border-radius: 16px;
+}
+
+/* 7. 表格卡片全要素走 rem 随字号缩放 */
+.table-wrap {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  overflow-x: auto !important;
+}
+
+.table-hint {
+  background: var(--soft) !important;
+  color: var(--brown) !important;
+  font-size: 0.84rem !important;
+  margin-bottom: 10px !important;
+}
+
+.lesson-table {
+  font-size: 0.96rem !important;
+}
+
+.lesson-table th {
+  background: var(--soft) !important;
+  color: var(--brown) !important;
+  border-color: var(--line) !important;
+  font-size: 0.92rem !important;
+}
+
+.lesson-table td {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+  font-size: 0.96rem !important;
+}
+
+@media (max-width: 680px) {
+  .lesson-table {
+    min-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .lesson-table thead {
+    display: none !important;
+  }
+
+  .lesson-table,
+  .lesson-table tbody,
+  .lesson-table tr,
+  .lesson-table tbody th,
+  .lesson-table td {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .lesson-table tr {
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 8px var(--shadow-soft);
+    overflow: hidden;
+  }
+
+  .lesson-table tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .lesson-table tbody th {
+    width: 100% !important;
+    padding: 0.58rem 0.9rem !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--line) !important;
+    background: var(--soft) !important;
+    color: var(--brown) !important;
+    font-size: 0.92rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em;
+  }
+
+  .lesson-table td {
+    border: 0 !important;
+    border-bottom: 1px dashed var(--line) !important;
+    background: transparent !important;
+    padding: 0.65rem 0.9rem !important;
+    font-size: 0.96rem !important;
+    line-height: 1.68 !important;
+  }
+
+  .lesson-table td:last-child {
+    border-bottom: 0 !important;
+  }
+
+  .lesson-table td[data-label]::before {
+    content: attr(data-label);
+    display: inline-block;
+    margin-right: 8px;
+    padding: 0.1rem 0.45rem;
+    border-radius: 6px;
+    background: var(--soft);
+    color: var(--hl-bar);
+    font-size: 0.8rem;
+    font-weight: 800;
+    vertical-align: 1px;
+  }
+}
+
+/* 8. 小组讨论题 & 反思卡（全要素 rem 等比缩放） */
+.question-grid,
+.reflection-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.question-card,
+.reflection-card {
+  position: relative;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 0.75rem !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 14px !important;
+  padding: 0.88rem 1rem !important;
+  color: var(--ink) !important;
+  font-size: 0.98rem !important;
+  line-height: 1.72 !important;
+  box-shadow: 0 2px 8px var(--shadow-soft) !important;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.question-card {
+  padding-left: 2.9rem !important;
+}
+
+.question-card::before {
+  content: "";
+  position: absolute;
+  left: 0.95rem;
+  top: 1.05rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 6px;
+  border: 1.8px solid var(--muted);
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.question-card.is-checked,
+.reflection-card.is-checked {
+  background: var(--soft) !important;
+  border-color: var(--done) !important;
+}
+
+.question-card.is-checked::before {
+  content: "";
+  display: inline-block;
+  border-color: var(--done);
+  background: var(--done);
+  box-shadow: inset 0 0 0 3px var(--surface);
+}
+
+.reflection-card > span:first-child {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 2px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--soft) !important;
+  color: var(--brown) !important;
+  display: grid;
+  place-items: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.reflection-card.is-checked > span:first-child {
+  background: var(--done) !important;
+  border-color: var(--done) !important;
+  color: var(--on-done) !important;
+}
+
+.reflection-subcard {
+  background: var(--soft) !important;
+}
+
+.reflection-subcard span {
+  background: var(--surface) !important;
+  color: var(--brown) !important;
+}
+
+.reflection-card p {
+  margin: 0 !important;
+  flex: 1;
+  color: var(--ink) !important;
+  font-size: 0.98rem !important;
+  line-height: 1.72 !important;
+}
+
+
+
+/* 11. 折叠版权说明 & 底部版权 */
+.source-fold {
+  margin-top: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.source-fold summary {
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.source-fold summary::after {
+  content: "展开";
+  font-size: 0.8rem;
+  color: var(--brown);
+}
+
+.source-fold[open] summary::after {
+  content: "收起";
+}
+
+.source-fold .official-link {
+  margin: 0 12px 12px !important;
+  background: var(--cream) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  font-size: 0.88rem !important;
+}
+
+/* 13. MEN 目录列表专属卡片（外框与数字宫格已抽至 course-base.css） */
+.catalog-sheet {
+  width: min(94vw, 440px) !important;
+}
+
+.catalog-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px 12px !important;
+  border-radius: 14px !important;
+  background: var(--cream) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  text-align: left !important;
+}
+
+.catalog-item.active {
+  background: var(--soft) !important;
+  border-color: var(--hl-bar) !important;
+}
+
+.catalog-num-badge {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--brown);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px !important;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.catalog-num-badge.is-intro {
+  font-size: 13px !important;
+}
+
+.catalog-item.active .catalog-num-badge {
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  color: var(--cta-fg);
+}
+
+.catalog-item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.catalog-item-kicker {
+  font-size: 12px !important;
+  font-weight: 700;
+  color: var(--hl-bar);
+  line-height: 1.2;
+}
+
+.catalog-item strong {
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  line-height: 1.38 !important;
+}
+
+.catalog-done-tag {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--done);
+  font-size: 12px;
+  font-weight: 800;
+  flex: none;
+}
+
+@media print {
+  .video-pin-bar,
+  .lesson-toc,
+  .source-fold {
+    display: none !important;
+  }
+}
+
+/* 微信 iOS 内置浏览器：body overflow-x:hidden 会变成独立滚动容器，导致页面上下拉不动；改用 clip（不建滚动容器） */
+html, body {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  height: auto !important;
+}
+
+
+/* 微信内：置顶小窗不用 sticky（与内联视频叠加会锁死整页上下滑） */
+.video-slot.is-pinned.is-wechat { position: relative !important; top: auto !important; }
+
+/* 表格横向滚动区也必须放行上下滑：只写 pan-x 时，手指从表格上开始推，整页就推不动（安卓微信「拉到中间卡住」） */
+.table-wrap, .desktop-table, .lesson-toc { touch-action: pan-x pan-y !important; }
+
+/* 本课相关神学主题：点进听到的主题库页（链接样式与其他课程页的 related-chip 一致） */
+.lesson-topics { margin: 18px 0 4px; }
+.lesson-topics[hidden] { display: none; }
+.lesson-topics-label { display: block; margin-bottom: 6px; font-size: 0.82rem; font-weight: 600; opacity: 0.7; }
+.lesson-topics-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.lesson-topic-chip {
+  display: inline-flex; align-items: center; padding: 0.3rem 0.68rem; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--paper); color: var(--text);
+  font-size: 0.85rem; font-weight: 600; text-decoration: none;
+}
+.lesson-topic-chip:hover { border-color: var(--accent); }
+
+/* 逐课「深入讲道」两层呈现：首选突出，再多听弱化 */
+.lesson-sermon { margin: 18px 0 4px; }
+.lesson-sermon[hidden] { display: none; }
+.lesson-sermon .deep-pick { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border-radius: var(--radius-md); border: 1.5px solid var(--accent); background: var(--paper); color: var(--text); text-decoration: none; }
+.lesson-sermon .deep-pick-badge { align-self: flex-start; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: var(--paper); margin-bottom: 5px; }
+.lesson-sermon .deep-pick-speaker { font-size: 0.84rem; opacity: 0.7; }
+.lesson-sermon .deep-pick-title { font-size: 1.08rem; font-weight: 700; line-height: 1.35; }
+.lesson-sermon .deep-pick-why { margin-top: 5px; font-size: 0.9rem; line-height: 1.55; opacity: 0.88; }
+.lesson-sermon .deep-pick-go { margin-top: 8px; font-weight: 700; font-size: 0.9rem; color: var(--accent); }
+.lesson-sermon .deep-more { margin-top: 10px; }
+.lesson-sermon .deep-more-label { display: block; font-size: 0.8rem; opacity: 0.55; margin-bottom: 4px; }
+.lesson-sermon .deep-more-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 2px; border-top: 1px solid var(--line-strong); color: var(--text); text-decoration: none; font-size: 0.9rem; opacity: 0.85; }
+.lesson-sermon .deep-more-go { opacity: 0.6; white-space: nowrap; }
